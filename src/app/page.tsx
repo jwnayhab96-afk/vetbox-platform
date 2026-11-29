@@ -10,6 +10,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { createClient } from "@/lib/supabase/client";
 import { SpeciesIcon } from "@/components/pet/species-icon";
+import { visibleArticles } from "@/lib/content/articles";
 import {
   FadeIn,
   SlideUp,
@@ -50,16 +51,27 @@ export default function HomePage() {
   const [clinics, setClinics] = useState<any[]>([]);
   const [vets, setVets] = useState<any[]>([]);
   const [articles, setArticles] = useState<any[]>([]);
+  // أرقام حقيقية من الداتابيز بدل أرقام مكتوبة في الكود. null معناها لسه بيتحمّل.
+  const [counts, setCounts] = useState<{ vets: number | null; clinics: number | null }>({
+    vets: null,
+    clinics: null,
+  });
   useEffect(() => {
     const supabase = createClient();
     Promise.all([
       supabase.from("clinics").select("*").eq("is_verified", true).limit(3),
       supabase.from("veterinarian_directory").select("*").limit(2),
-      supabase.from("published_articles").select("*").order("created_at", { ascending: false }).limit(3),
-    ]).then(([clinicResult, vetResult, articleResult]) => {
+      supabase.from("published_articles").select("*").order("created_at", { ascending: false }).limit(6),
+      supabase.from("veterinarian_directory").select("id", { count: "exact", head: true }),
+      supabase.from("clinics").select("id", { count: "exact", head: true }).eq("is_verified", true),
+    ]).then(([clinicResult, vetResult, articleResult, vetCountResult, clinicCountResult]) => {
       setClinics(clinicResult.data || []);
       setVets(vetResult.data || []);
-      setArticles(articleResult.data || []);
+      setArticles(visibleArticles(articleResult.data).slice(0, 3));
+      setCounts({
+        vets: vetCountResult.error ? null : vetCountResult.count ?? 0,
+        clinics: clinicCountResult.error ? null : clinicCountResult.count ?? 0,
+      });
     });
   }, []);
 
@@ -112,7 +124,7 @@ export default function HomePage() {
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src="/images/vetbox-logo.png" alt="" className="h-4 w-4 object-contain brightness-0 invert" />
                       </span>
-                      <span>المنظومة الرقمية المعتمدة للرعاية البيطرية في مصر</span>
+                      <span>منصة رقمية لمتابعة صحة حيوانك في مصر</span>
                       <span className="text-white font-black font-brand tracking-[0.2em]">VETBOX</span>
                     </div>
                   </div>
@@ -132,7 +144,7 @@ export default function HomePage() {
 
                     <StaggerItem>
                       <p className="text-base sm:text-lg md:text-xl text-white/80 leading-relaxed max-w-2xl mx-auto lg:mx-0 font-normal">
-                        ملف طبي رقمي موحد، متابعة التطعيمات والجرعات الوقائية، وربط فوري بأفضل العيادات والأطباء البيطريين المرخصين بالنقابة في القاهرة، الجيزة، والإسكندرية.
+                        ملف طبي رقمي موحد، متابعة التطعيمات والجرعات الوقائية، وربط مع طبيبك البيطري. بيانات حيوانك في مكان واحد، متاحة لك ولطبيبك اللي تختاره.
                       </p>
                     </StaggerItem>
 
@@ -168,28 +180,38 @@ export default function HomePage() {
                         <Link href="/veterinarians" className="w-full sm:w-auto">
                           <Button variant="outline" size="lg" className="w-full sm:w-auto text-base px-7 h-14 gap-2.5 rounded-2xl border-white/35 bg-white/10 backdrop-blur-md !text-white hover:!bg-white/20 hover:!text-white font-bold transition-all hover:scale-[1.02] active:scale-[0.98]">
                             <Stethoscope className="h-5 w-5 text-white" />
-                            الأطباء المعتمدين
+                            دليل الأطباء
                           </Button>
                         </Link>
                       </div>
                     </StaggerItem>
 
-                    {/* Trust stats */}
+                    {/* Trust stats — أرقام حقيقية من الداتابيز */}
                     <StaggerItem>
                       <div className="pt-4 grid grid-cols-3 gap-2.5 sm:gap-4 text-xs text-right">
                         <div className="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md p-3 sm:p-4">
                           <div className="text-xl sm:text-3xl font-black text-white font-display flex items-baseline">
-                            <span>+</span>
-                            <AnimatedCounter to={1200} duration={1.5} />
+                            {counts.vets === null ? (
+                              <span className="text-white/50">—</span>
+                            ) : counts.vets > 0 ? (
+                              <AnimatedCounter to={counts.vets} duration={1.2} />
+                            ) : (
+                              <span className="text-lg sm:text-2xl">قريباً</span>
+                            )}
                           </div>
-                          <p className="text-white/70 mt-1 leading-snug">طبيب بيطري معتمد</p>
+                          <p className="text-white/70 mt-1 leading-snug">طبيب بيطري مسجّل</p>
                         </div>
                         <div className="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md p-3 sm:p-4">
                           <div className="text-xl sm:text-3xl font-black text-white font-display flex items-baseline">
-                            <span>+</span>
-                            <AnimatedCounter to={350} duration={1.5} />
+                            {counts.clinics === null ? (
+                              <span className="text-white/50">—</span>
+                            ) : counts.clinics > 0 ? (
+                              <AnimatedCounter to={counts.clinics} duration={1.2} />
+                            ) : (
+                              <span className="text-lg sm:text-2xl">قريباً</span>
+                            )}
                           </div>
-                          <p className="text-white/70 mt-1 leading-snug">عيادة ومستشفى مجهز</p>
+                          <p className="text-white/70 mt-1 leading-snug">عيادة في الدليل</p>
                         </div>
                         <div className="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md p-3 sm:p-4">
                           <div className="text-xl sm:text-3xl font-black text-white font-display flex items-center gap-1.5">
@@ -198,7 +220,7 @@ export default function HomePage() {
                             </PulseGlow>
                             <span>24 / 7</span>
                           </div>
-                          <p className="text-white/70 mt-1 leading-snug">طوارئ وإنقاذ عاجل</p>
+                          <p className="text-white/70 mt-1 leading-snug">المنصة شغالة طول اليوم</p>
                         </div>
                       </div>
                     </StaggerItem>
@@ -231,13 +253,13 @@ export default function HomePage() {
                                     PASS-9904
                                   </span>
                                 </div>
-                                <span className="text-[11px] text-muted-foreground">فيت بوكس للرعاية البيطرية المعتمدة</span>
+                                <span className="text-[11px] text-muted-foreground">فيت بوكس للرعاية البيطرية</span>
                               </div>
                             </div>
 
                             <Badge variant="success" className="text-[10px] gap-1 shadow-xs shrink-0">
                               <ShieldCheck className="h-3 w-3" />
-                              موثق رسمياً
+                              داخل المنصة
                             </Badge>
                           </div>
 
@@ -282,7 +304,7 @@ export default function HomePage() {
                             <div className="flex items-start gap-2.5 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950">
                               <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
                               <div>
-                                <span className="font-bold block">سجل التطعيمات الموثق</span>
+                                <span className="font-bold block">سجل التطعيمات</span>
                                 <span className="text-[11px] text-emerald-800">تظهر هنا بيانات التطعيمات التي يسجلها طبيبك</span>
                               </div>
                             </div>
@@ -381,7 +403,7 @@ export default function HomePage() {
                       </div>
                       <h3 className="font-extrabold text-2xl md:text-3xl text-white font-display">ملف طبي رقمي مدى الحياة</h3>
                       <p className="text-sm md:text-base text-white/80 leading-relaxed max-w-lg">
-                        ودّع الكروت الورقية الضائعة. ملف رقمي موثق يرافق حيوانك ويسجل الأمراض، التحاليل، والعمليات.
+                        ودّع الكروت الورقية الضائعة. ملف رقمي يرافق حيوانك ويسجل الأمراض، التحاليل، والعمليات.
                       </p>
                     </CardContent>
                   </Card>
@@ -432,9 +454,9 @@ export default function HomePage() {
                       <div className="h-14 w-14 rounded-2xl bg-white/15 border border-white/25 text-white flex items-center justify-center backdrop-blur">
                         <ShieldCheck className="h-7 w-7" />
                       </div>
-                      <h3 className="font-extrabold text-2xl md:text-3xl text-white font-display">أطباء معتمدون ومراجعون</h3>
+                      <h3 className="font-extrabold text-2xl md:text-3xl text-white font-display">أطباء موثّقون داخل المنصة</h3>
                       <p className="text-sm md:text-base text-white/85 leading-relaxed max-w-lg">
-                        لا حسابات مجهولة. يتم التحقق من قيد نقابة الأطباء البيطريين وتراخيص مزاولة المهنة رسمياً.
+                        لا حسابات مجهولة. كل طبيب بيرفع بيانات قيده وترخيصه، وفريق فيت بوكس بيراجعها قبل تفعيل حسابه. المراجعة دي داخل المنصة، ومش اعتماد رسمي من النقابة.
                       </p>
                     </CardContent>
                   </Card>
@@ -481,7 +503,7 @@ export default function HomePage() {
                       <div className="h-16 w-16 rounded-2xl bg-secondary text-white font-black text-2xl flex items-center justify-center mx-auto shadow-lg shadow-secondary/30 ring-8 ring-card">
                         2
                       </div>
-                      <h3 className="font-extrabold text-xl text-foreground">اربطه بطبيبك البيطري المعتمد</h3>
+                      <h3 className="font-extrabold text-xl text-foreground">اربطه بطبيبك البيطري</h3>
                       <p className="text-sm text-muted-foreground leading-relaxed">
                         اختر طبيبك من الدليل وأرسل طلب ربط آمن لتفعيل مشاركة السجل السريري.
                       </p>
@@ -514,21 +536,39 @@ export default function HomePage() {
               <div className="space-y-3 text-right">
                 <span className="block h-1.5 w-14 rounded-full bg-primary" />
                 <h2 className="text-3xl md:text-5xl font-black tracking-tight text-foreground font-display leading-tight">
-                  عيادات ومستشفيات بيطرية معتمدة
+                  عيادات ومستشفيات بيطرية
                 </h2>
                 <p className="text-muted-foreground text-sm md:text-base">
-                  أفضل المراكز الطبية البيطرية المجهزة بأحدث أجهزة التشخيص في مصر.
+                  دليل العيادات والمستشفيات البيطرية في مصر.
                 </p>
               </div>
               <Link href="/clinics" className="w-full md:w-auto">
                 <Button variant="outline" className="w-full md:w-auto gap-2 rounded-2xl h-12 px-6 font-bold border-primary/30 text-primary hover:bg-primary hover:text-white transition-all hover:scale-[1.02]">
-                  <span>عرض جميع العيادات ({clinics.length + 1})</span>
+                  <span>عرض دليل العيادات{counts.clinics ? ` (${counts.clinics})` : ""}</span>
                   <ArrowLeft className="h-4 w-4" />
                 </Button>
               </Link>
             </div>
 
             <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6" staggerChildren={0.1}>
+              {clinics.length === 0 && (
+                <StaggerItem className="md:col-span-3">
+                  <div className="rounded-[1.75rem] border border-dashed border-border bg-muted/30 p-8 md:p-10 text-center space-y-3">
+                    <div className="mx-auto h-14 w-14 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
+                      <MapPin className="h-7 w-7" />
+                    </div>
+                    <h3 className="font-extrabold text-lg text-foreground">دليل العيادات لسه بيتجهز</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed max-w-xl mx-auto">
+                      بنضيف العيادات والمستشفيات البيطرية واحدة واحدة بعد ما نتأكد من بياناتها. لو محتاج عيادة دلوقتي، كلّمنا ونساعدك تلاقي أقرب واحدة ليك.
+                    </p>
+                    <Link href="/support">
+                      <Button variant="outline" className="rounded-2xl font-bold border-primary/30 text-primary">
+                        كلّمنا وساعدناك
+                      </Button>
+                    </Link>
+                  </div>
+                </StaggerItem>
+              )}
               {clinics.map((clinic) => (
                 <StaggerItem key={clinic.id}>
                   <ScaleOnHover scale={1.02} className="h-full">
@@ -598,7 +638,7 @@ export default function HomePage() {
                   موسوعة الرعاية والمعرفة البيطرية
                 </h2>
                 <p className="text-muted-foreground text-sm md:text-base">
-                  مقالات طبية مراجعة ومعتمدة من أساتذة وأطباء بيطريين متخصصين.
+                  مقالات بيطرية مبسطة لمتابعة صحة حيوانك، وبنضيف فيها كل فترة.
                 </p>
               </div>
               <Link href="/learn" className="w-full md:w-auto">
@@ -610,6 +650,19 @@ export default function HomePage() {
             </div>
 
             <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6" staggerChildren={0.1}>
+              {articles.length === 0 && (
+                <StaggerItem className="md:col-span-3">
+                  <div className="rounded-[1.75rem] border border-dashed border-border bg-card/60 p-8 md:p-10 text-center space-y-3">
+                    <div className="mx-auto h-14 w-14 rounded-2xl bg-secondary/15 text-secondary flex items-center justify-center">
+                      <Sparkles className="h-7 w-7" />
+                    </div>
+                    <h3 className="font-extrabold text-lg text-foreground">المقالات لسه بتتكتب</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed max-w-xl mx-auto">
+                      بنجهز مقالات بيطرية بسيطة عن التطعيمات، الأعراض الشائعة، والطوارئ. تابعنا قريباً.
+                    </p>
+                  </div>
+                </StaggerItem>
+              )}
               {articles.map((art) => (
                 <StaggerItem key={art.id}>
                   <ScaleOnHover scale={1.02} className="h-full">

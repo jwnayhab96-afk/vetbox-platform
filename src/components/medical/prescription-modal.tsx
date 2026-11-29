@@ -52,7 +52,7 @@ export function PrescriptionModal({
       )
       .join("\n");
 
-    const message = `📋 *روشتة علاجية بيطرية معتمدة من VETBOX*
+    const message = `📋 *روشتة علاجية بيطرية من VETBOX*
 🐾 المريض: ${prescription.pet_name} (${prescription.pet_species})
 👤 المربي: ${prescription.owner_name}
 🩺 الطبيب المعالج: ${prescription.veterinarian_name} (ترخيص: ${prescription.veterinarian_license})
@@ -63,7 +63,7 @@ export function PrescriptionModal({
 💊 *قائمة الأدوية المقررة:*
 ${medList}
 
-🔍 *رابط التحقق الرقمي الرسمي:*
+🔍 *رابط التحقق الرقمي:*
 ${prescription.qr_verification_code}`;
 
     const url = `https://wa.me/?text=${encodeURIComponent(message)}`;
@@ -90,7 +90,7 @@ ${prescription.qr_verification_code}`;
           <div className="flex items-center gap-2">
             <span className="font-bold text-sm text-foreground flex items-center gap-2">
               <Pill className="h-4 w-4 text-primary" />
-              <span>الروشتة الطبية الإلكترونية المعتمدة</span>
+              <span>الروشتة الطبية الإلكترونية</span>
             </span>
             <Badge
               variant={prescription.status === "active" ? "success" : "neutral"}
@@ -246,7 +246,7 @@ ${prescription.qr_verification_code}`;
           <div className="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80 text-xs">
             <span className="font-bold text-emerald-900 block mb-0.5 flex items-center gap-1.5">
               <Stethoscope className="h-3.5 w-3.5 text-emerald-700" />
-              التشخيص الطبي السريري المعتمد:
+              التشخيص الطبي السريري:
             </span>
             <p className="text-slate-800 font-medium leading-relaxed">
               {prescription.diagnosis}
@@ -352,7 +352,7 @@ ${prescription.qr_verification_code}`;
             <div className="flex items-center justify-center">
               <div className="relative border-2 border-emerald-800/80 rounded-2xl p-3 px-5 text-center bg-emerald-50/30 transform rotate-[-2deg] shadow-xs select-none">
                 <div className="text-[10px] uppercase font-bold tracking-wider text-emerald-900">
-                  ختم الطبيب البيطري المعتمد
+                  ختم الطبيب البيطري
                 </div>
                 <div className="text-sm font-black text-emerald-950 font-display mt-0.5">
                   {prescription.veterinarian_name}
@@ -369,9 +369,9 @@ ${prescription.qr_verification_code}`;
 
           {/* Footer Legal & Anti-Counterfeit notice */}
           <div className="pt-2 text-center text-[10px] text-slate-600 flex items-center justify-center gap-2">
-            <span>منظومة الروشتة البيطرية الموحدة — VETBOX EGYPT</span>
+            <span>الروشتة البيطرية — VETBOX EGYPT</span>
             <span>•</span>
-            <span>وثيقة طبية رسمية مشفرة رقمياً وغير قابلة للتعديل بعد الصرف</span>
+            <span>وثيقة طبية مشفرة رقمياً وغير قابلة للتعديل بعد الصرف</span>
           </div>
         </div>
       </div>

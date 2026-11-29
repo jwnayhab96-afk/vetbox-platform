@@ -78,7 +78,7 @@ export default function ClinicDetailClient({ id: propId }: { id?: string }) {
                     </h1>
                     <Badge variant="success" className="text-xs">
                       <ShieldCheck className="h-3.5 w-3.5 ml-1" />
-                      منشأة معتمدة
+                      عيادة مسجّلة
                     </Badge>
                   </div>
                   <p className="text-sm text-muted-foreground mt-1 flex items-center gap-1.5">

@@ -127,13 +127,15 @@ export default function ClinicsDirectoryPage() {
             <div className="text-right space-y-2 max-w-2xl">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold">
                 <MapPin className="h-3.5 w-3.5" />
-                <span>دليل المستشفيات والعيادات البيطرية المعتمدة</span>
+                <span>دليل المستشفيات والعيادات البيطرية</span>
               </div>
               <h1 className="text-3xl md:text-5xl font-black text-foreground font-display">
                 اكتشف أقرب عيادة بيطرية
               </h1>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                ابحث في أكثر من 350 مركزاً ومستشفى بيطرياً مجهزاً بأحدث وحدات الأشعة، العمليات، والتطعيمات في مصر، واعرف المسافة الدقيقة لموقعك.
+                {rawClinics.length > 0
+                  ? `ابحث في ${rawClinics.length} عيادة ومستشفى بيطري مسجّل في الدليل، واعرف المسافة من موقعك.`
+                  : "دليل العيادات والمستشفيات البيطرية في مصر — بنضيف العيادات واحدة واحدة بعد ما نتأكد من بياناتها."}
               </p>
             </div>
 
@@ -294,8 +296,21 @@ export default function ClinicsDirectoryPage() {
 
           {/* Clinics Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {displayedClinics.length === 0 ? (
-              <div className="col-span-3 p-12 text-center rounded-3xl border border-dashed border-border bg-card/60">
+            {rawClinics.length === 0 ? (
+              <div className="col-span-full p-10 md:p-12 text-center rounded-3xl border border-dashed border-border bg-card/60 space-y-3">
+                <Building className="h-12 w-12 text-muted-foreground/40 mx-auto mb-1" />
+                <h3 className="font-bold text-lg text-foreground">الدليل لسه بيتجهز</h3>
+                <p className="text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed">
+                  بنضيف العيادات والمستشفيات البيطرية واحدة واحدة بعد ما نتأكد من بياناتها. لو محتاج عيادة دلوقتي، كلّمنا ونساعدك تلاقي أقرب واحدة ليك.
+                </p>
+                <Link href="/support">
+                  <Button variant="outline" className="rounded-xl font-bold border-primary/30 text-primary">
+                    كلّمنا وساعدناك
+                  </Button>
+                </Link>
+              </div>
+            ) : displayedClinics.length === 0 ? (
+              <div className="col-span-full p-12 text-center rounded-3xl border border-dashed border-border bg-card/60">
                 <Building className="h-12 w-12 text-muted-foreground/40 mx-auto mb-3" />
                 <h3 className="font-bold text-lg text-foreground">لا توجد عيادات مطابقة للبحث</h3>
                 <p className="text-xs text-muted-foreground mt-1">جرب تغيير الفلتر أو كتابة كلمة بحث أخرى.</p>

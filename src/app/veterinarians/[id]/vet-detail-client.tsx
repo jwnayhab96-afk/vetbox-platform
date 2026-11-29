@@ -131,7 +131,7 @@ export default function VetDetailClient({ id: propId }: { id?: string }) {
                   <h1 className="text-2xl font-bold text-foreground">{vet.profile?.full_name}</h1>
                   <Badge variant="success" className="text-xs">
                     <ShieldCheck className="h-3.5 w-3.5 ml-1" />
-                    طبيب بيطري معتمد
+                    طبيب بيطري موثّق
                   </Badge>
                 </div>
                 <p className="text-sm text-muted-foreground">{vet.education}</p>

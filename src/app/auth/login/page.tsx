@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { Suspense, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -11,8 +11,12 @@ import { Logo } from "@/components/shared/logo";
 import { Lock, Mail, AlertCircle, PawPrint, ShieldCheck } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
-export default function LoginPage() {
+function LoginForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  // بنرجع المستخدم لنفس الصفحة اللي كان فيها قبل تسجيل الدخول (مثلاً إضافة حيوان).
+  const nextParam = searchParams.get("next");
+  const safeNext = nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : null;
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -59,7 +63,9 @@ export default function LoginPage() {
 
         const role = profile.role;
 
-        if (role === "admin") {
+        if (safeNext) {
+          router.push(safeNext);
+        } else if (role === "admin") {
           router.push("/admin/dashboard");
         } else if (role === "veterinarian") {
           router.push("/veterinarian/dashboard");
@@ -186,7 +192,7 @@ export default function LoginPage() {
             <CardFooter className="p-0 md:p-0 border-t border-border/60 bg-muted/30 text-sm text-muted-foreground">
 <div className="flex w-full items-center justify-center px-6 sm:px-8 py-5">
               <span>ليس لديك حساب بعد؟</span>
-              <Link href="/auth/register" className="mr-1.5 inline-flex min-h-11 items-center rounded-xl px-2 font-extrabold text-primary hover:bg-primary/10 hover:underline">
+              <Link href={safeNext ? `/auth/register?next=${encodeURIComponent(safeNext)}` : "/auth/register"} className="mr-1.5 inline-flex min-h-11 items-center rounded-xl px-2 font-extrabold text-primary hover:bg-primary/10 hover:underline">
                 أنشئ حساباً جديداً
               </Link>
             </div>
@@ -195,5 +201,13 @@ export default function LoginPage() {
         </div>
       </main>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={null}>
+      <LoginForm />
+    </Suspense>
   );
 }

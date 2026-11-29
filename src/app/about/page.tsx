@@ -59,7 +59,7 @@ export default function AboutPage() {
                   className="pointer-events-none absolute inset-y-6 end-0 w-1.5 rounded-s-full bg-gradient-to-b from-primary to-secondary"
                 />
                 <p className="relative text-base leading-loose text-muted-foreground md:text-lg md:leading-loose">
-                  تأسست فيت بوكس لتحقيق تحول نوعي في مستوى الرعاية البيطرية وربط المربين بشبكة موثوقة من الأطباء والعيادات البيطرية المرخصة. نؤمن بأن كل حيوان يستحق ملفاً صحياً رقمياً موثقاً يرافقه مدى الحياة ويضمن حفظ تاريخه الطبي وتطعيماته بدقة وأمان.
+                  تأسست فيت بوكس لتحقيق تحول نوعي في مستوى الرعاية البيطرية وربط المربين بشبكة من الأطباء والعيادات البيطرية. نؤمن بأن كل حيوان يستحق ملفاً صحياً رقمياً موثقاً يرافقه مدى الحياة ويضمن حفظ تاريخه الطبي وتطعيماته بدقة وأمان.
                 </p>
               </div>
             </section>
@@ -86,7 +86,7 @@ export default function AboutPage() {
                     </div>
                     <h3 className="text-lg font-bold text-foreground">التوثيق الطبي الصارم</h3>
                     <p className="text-sm leading-relaxed text-muted-foreground">
-                      فصل واضح بين ملاحظات المربي والكشوفات السريرية المعتمدة بواسطة الأطباء المرخصين، لمنع التضليل أو الفتاوى الطبية المغلوطة.
+                      فصل واضح بين ملاحظات المربي والكشوفات السريرية المسجلة بواسطة الأطباء، لمنع التضليل أو الفتاوى الطبية المغلوطة.
                     </p>
                   </CardContent>
                 </Card>

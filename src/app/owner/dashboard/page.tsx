@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import OnboardingProgress from "@/components/OnboardingProgress";
-import MedicalTimeline from "@/components/MedicalTimeline";
 import { createClient } from "@/lib/supabase/client";
+import { OnboardingChecklist } from "@/components/shared/onboarding-checklist";
 import Link from "next/link";
 import { Header } from "@/components/shared/header";
 import { PetCard } from "@/components/pet/pet-card";
@@ -76,9 +75,9 @@ export default function OwnerDashboardPage() {
     return () => { active = false; window.clearInterval(refreshTimer); };
   }, []);
 
-  const nextReminder = reminders.filter(r => !r.is_completed).sort((a,b)=> new Date(a.due_date).getTime() - new Date(b.due_date).getTime())[0] || null;
-  const overdueReminders = reminders.filter(r => !r.is_completed && new Date(r.due_date) < new Date());
-  const lastVetVisit = visits.filter(v => v.author_role === 'veterinarian').sort((a,b)=> new Date(b.visit_date).getTime() - new Date(a.visit_date).getTime())[0] || null;
+  const activeReminders = reminders.filter((r) => !r.is_completed);
+  const connectedLinks = links;
+  const allVisits = visits;
   const today = new Date().toISOString().slice(0, 10);
   const nextReminder = activeReminders.filter((r) => r.due_date >= today).sort((a, b) => a.due_date.localeCompare(b.due_date))[0];
   const overdueReminders = activeReminders.filter((r) => r.due_date < today);
@@ -135,9 +134,16 @@ export default function OwnerDashboardPage() {
         <div className="mt-6 text-right">
           <Link href="/support" className="text-primary underline">دعم / تقارير الأخطاء</Link>
         </div>
-        {/* Medical timeline for first pet */}
+        {/* رابط الملف الطبي لأول حيوان */}
         {pets.length > 0 && (
-          <MedicalTimeline petId={pets[0].id} />
+          <div className="mt-4 text-right">
+            <Link
+              href={`/owner/pets/detail?id=${encodeURIComponent(pets[0].id)}`}
+              className="text-sm font-bold text-primary underline"
+            >
+              افتح الملف الطبي لـ {pets[0].name}
+            </Link>
+          </div>
         )}
 
         {activeReminders.length > 0 && (

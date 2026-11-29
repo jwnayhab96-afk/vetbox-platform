@@ -39,16 +39,16 @@ export function WellnessGauge({
   // Criteria details list
   const criteria = [
     {
-      label: "فحص سريري معتمد من طبيب بيطري",
+      label: "فحص سريري مسجّل من طبيب بيطري",
       met: hasVetExam,
       points: 30,
-      description: hasVetExam ? "تم تسجيل كشف دوري رسمي" : "لم يتم تسجيل كشف سريري معتمد بعد",
+      description: hasVetExam ? "تم تسجيل كشف دوري" : "لم يتم تسجيل كشف سريري بعد",
     },
     {
-      label: "تطعيمات ولقاحات موثقة بأرقام التشغيلة",
+      label: "تطعيمات ولقاحات مسجّلة بأرقام التشغيلة",
       met: hasVaccines,
       points: 30,
-      description: hasVaccines ? `${vaccinations.length} جرعات معتمدة مسجلة` : "لا توجد تطعيمات موثقة في السجل",
+      description: hasVaccines ? `${vaccinations.length} جرعة مسجّلة` : "لا توجد تطعيمات مسجّلة في السجل",
     },
     {
       label: "تسجيل رقم الشريحة الإلكترونية (Microchip)",
@@ -63,7 +63,7 @@ export function WellnessGauge({
       description: hasWeight ? `الوزن المسجل: ${pet.weight_kg} كجم` : "لم يسجل الوزن بعد",
     },
     {
-      label: "ربط رسمي نشط مع طبيب بيطري معتمد",
+      label: "ربط نشط مع طبيب بيطري",
       met: hasActiveVetLink,
       points: 10,
       description: hasActiveVetLink ? "صلاحية وصول طبي مفعلة" : "لا يوجد ربط نشط",

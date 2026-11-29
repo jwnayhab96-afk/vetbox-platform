@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { createClient } from "@/lib/supabase/client";
 import { BookOpen, Search, Clock, ShieldCheck, ArrowRight } from "lucide-react";
+import { visibleArticles } from "@/lib/content/articles";
 
 export default function LearnPage() {
   const [search, setSearch] = useState("");
@@ -18,7 +19,7 @@ export default function LearnPage() {
     createClient().from("published_articles").select("*").order("created_at", { ascending: false })
       .then(({ data, error }) => {
         if (error) console.error("Unable to load articles", error);
-        else setArticles(data || []);
+        else setArticles(visibleArticles(data));
       });
   }, []);
 
@@ -39,10 +40,10 @@ export default function LearnPage() {
           {/* Header */}
           <div className="text-right space-y-2 max-w-2xl">
             <h1 className="text-3xl md:text-4xl font-extrabold text-foreground font-display">
-              موسوعة المعرفة البيطرية المعتمدة
+              موسوعة المعرفة البيطرية
             </h1>
             <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-              إرشادات صحية، بروتوكولات تطعيم، وإسعافات أولية مراجعة بواسطة أطباء بيطريين متخصصين.
+              إرشادات صحية، بروتوكولات تطعيم، وإسعافات أولية بشكل مبسط، وبنحدّثها باستمرار.
             </p>
           </div>
 
@@ -95,6 +96,19 @@ export default function LearnPage() {
 
           {/* Articles Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filtered.length === 0 && (
+              <div className="col-span-full p-10 md:p-12 text-center rounded-3xl border border-dashed border-border bg-card/60 space-y-3">
+                <BookOpen className="h-12 w-12 text-muted-foreground/40 mx-auto" />
+                <h3 className="font-bold text-lg text-foreground">
+                  {articles.length === 0 ? "المقالات لسه بتتكتب" : "لا توجد مقالات مطابقة للبحث"}
+                </h3>
+                <p className="text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed">
+                  {articles.length === 0
+                    ? "بنجهز مقالات بيطرية بسيطة عن التطعيمات والأعراض الشائعة والطوارئ. تابعنا قريباً."
+                    : "جرب كلمة بحث تانية أو اختار قسم مختلف."}
+                </p>
+              </div>
+            )}
             {filtered.map((art) => (
               <Card key={art.id} className="overflow-hidden border-border/80 bg-card hover:border-primary/50 transition-all flex flex-col justify-between">
                 <div>
@@ -118,7 +132,7 @@ export default function LearnPage() {
                       </span>
                       <span className="flex items-center gap-1 text-emerald-700">
                         <ShieldCheck className="h-3.5 w-3.5" />
-                        مراجعة طبية بيطرية
+                        {art.reviewer?.profile?.full_name ? `مراجعة: ${art.reviewer.profile.full_name}` : "قيد المراجعة"}
                       </span>
                     </div>
 

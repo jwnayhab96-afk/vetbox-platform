@@ -97,7 +97,7 @@ export function InteractiveClinicsMap({
         </div>
 
         <span className="bg-emerald-600/90 text-white font-bold px-3 py-1 rounded-xl shadow-xs">
-          {clinics.length} مواقع معتمدة
+          {clinics.length} موقع على الخريطة
         </span>
       </div>
 

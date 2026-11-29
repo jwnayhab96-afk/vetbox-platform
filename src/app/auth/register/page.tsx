@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { Suspense, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -11,8 +11,11 @@ import { Logo } from "@/components/shared/logo";
 import { User, Stethoscope, Mail, Phone, Lock, Award, AlertCircle } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
-export default function RegisterPage() {
+function RegisterForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const nextParam = searchParams.get("next");
+  const safeNext = nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : null;
   const [role, setRole] = useState<"owner" | "veterinarian">("owner");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -74,9 +77,9 @@ export default function RegisterPage() {
           return;
         }
         if (role === "veterinarian") {
-          router.push("/veterinarian/verification");
+          router.push(safeNext || "/veterinarian/verification");
         } else {
-          router.push("/owner/dashboard");
+          router.push(safeNext || "/owner/dashboard");
         }
       }
     } catch (err: unknown) {
@@ -275,5 +278,13 @@ export default function RegisterPage() {
         </Card>
       </div>
     </div>
+  );
+}
+
+export default function RegisterPage() {
+  return (
+    <Suspense fallback={null}>
+      <RegisterForm />
+    </Suspense>
   );
 }

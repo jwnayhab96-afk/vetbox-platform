@@ -80,10 +80,10 @@ export default function ArticleDetailClient({ slug: propSlug }: { slug?: string 
                 <div>
                   <span className="text-xs text-muted-foreground block">مراجعة وتدقيق طبي بيطري:</span>
                   <strong className="text-sm text-foreground">{article.reviewer?.profile?.full_name || "غير محدد"}</strong>
-                  <span className="text-xs text-muted-foreground mr-1.5">(استشاري جراحة وطب حيوانات أليفة)</span>
+                  
                 </div>
               </div>
-              <Badge variant="success" className="text-xs">محتوى معتمد</Badge>
+              <Badge variant="success" className="text-xs">محتوى تعليمي</Badge>
             </div>
 
             {/* Cover Image */}
@@ -113,7 +113,7 @@ export default function ArticleDetailClient({ slug: propSlug }: { slug?: string 
             {/* References */}
             {article.references_list && article.references_list.length > 0 && (
               <div className="p-5 rounded-2xl bg-card border border-border mt-6 space-y-2 text-right">
-                <h4 className="font-bold text-sm text-foreground">المراجع العلمية والبروتوكولات المعتمدة:</h4>
+                <h4 className="font-bold text-sm text-foreground">المراجع العلمية:</h4>
                 <ul className="space-y-1.5 text-xs text-muted-foreground">
                   {article.references_list.map((ref: { title: string; url?: string; year?: string }, idx: number) => (
                     <li key={idx} className="flex items-center gap-2">

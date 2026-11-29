@@ -64,9 +64,9 @@ export function Navbar() {
           <div className="flex items-center gap-3">
             <span className="flex items-center gap-2 text-white font-bold">
               <span className="h-2 w-2 rounded-full bg-amber-300 animate-pulse" />
-              خدمة الرعاية البيطرية الرقمية الأولى في مصر
+              منصة رعاية بيطرية رقمية
             </span>
-            <span className="text-white/80">• تغطية شاملة للقاهرة، الجيزة، والإسكندرية</span>
+            <span className="text-white/80">• بطاقة هوية طبية رقمية لكل حيوان</span>
           </div>
           <div className="flex items-center gap-4 text-white/80">
             <a href="mailto:johnehab.m@gmail.com" className="flex items-center gap-1 text-white hover:underline font-sans">
@@ -213,7 +213,7 @@ export function Navbar() {
               className="flex items-center justify-center gap-2 w-full min-h-11 px-4 rounded-2xl text-xs text-muted-foreground text-center hover:bg-muted hover:underline"
             >
               <Shield className="h-3.5 w-3.5" />
-              لوحة إدارة المنظومة
+              لوحة الإدارة
             </Link>
             {authUser ? (
               <button

@@ -141,7 +141,7 @@ export default function VetVerificationPage() {
   const isVerified = vet?.verification_status === "verified";
   const isRejected = vet?.verification_status === "rejected";
   const statusTitle = isVerified
-    ? "حسابك المهني معتمد رسميًا"
+    ? "حسابك المهني موثّق داخل المنصة"
     : isRejected
       ? "طلب الاعتماد يحتاج إلى تعديل"
       : vet?.verification_status === "unverified"
