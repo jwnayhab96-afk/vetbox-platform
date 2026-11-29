@@ -130,7 +130,7 @@ export default function OwnerPetsPage() {
             />
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+          <div className="vb-stagger grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
             {filteredPets.map((pet) => (
               <PetCard key={pet.id} pet={pet} />
             ))}

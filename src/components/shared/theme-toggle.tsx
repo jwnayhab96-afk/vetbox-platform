@@ -23,14 +23,28 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     }
   }, []);
 
-  const toggleTheme = () => {
+  const toggleTheme = (e?: React.MouseEvent<HTMLButtonElement>) => {
     const next = theme === "light" ? "dark" : "light";
-    setTheme(next);
-    localStorage.setItem("vetbox-theme", next);
-    if (next === "dark") {
-      document.documentElement.classList.add("dark");
+    const apply = () => {
+      setTheme(next);
+      localStorage.setItem("vetbox-theme", next);
+      document.documentElement.classList.toggle("dark", next === "dark");
+    };
+    const root = document.documentElement;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return apply();
+    if (e) {
+      const r = e.currentTarget.getBoundingClientRect();
+      root.style.setProperty("--vb-x", `${r.left + r.width / 2}px`);
+      root.style.setProperty("--vb-y", `${r.top + r.height / 2}px`);
+    }
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    if (doc.startViewTransition) {
+      doc.startViewTransition(apply);
     } else {
-      document.documentElement.classList.remove("dark");
+      root.classList.add("vb-theming");
+      apply();
+      window.setTimeout(() => root.classList.remove("vb-theming"), 480);
     }
   };
 
@@ -48,7 +62,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       dir="ltr"
       role="switch"
       aria-checked={isDark}
-      onClick={toggleTheme}
+      onClick={(e) => toggleTheme(e)}
       title={theme === "light" ? "تفعيل الوضع الليلي (Dark Mode)" : "تفعيل الوضع النهاري (Light Mode)"}
       aria-label="تبديل مظهر العرض"
       className={`group relative h-8 w-14 shrink-0 cursor-pointer overflow-hidden rounded-full ring-1 ring-inset ring-black/10 transition-[box-shadow,transform] duration-500 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none ${

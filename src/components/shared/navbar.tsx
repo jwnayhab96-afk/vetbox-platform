@@ -125,11 +125,11 @@ export function Navbar() {
               href={role === "veterinarian" ? "/veterinarian/notifications" : "/owner/notifications"}
               aria-label={unreadCount > 0 ? `الإشعارات (${unreadCount} غير مقروء)` : "الإشعارات"}
               title="الإشعارات"
-              className="relative flex h-11 w-11 min-h-11 min-w-11 items-center justify-center rounded-2xl border border-border bg-card text-foreground transition-all hover:border-primary/50 active:scale-95"
+              className={`relative flex h-11 w-11 min-h-11 min-w-11 items-center justify-center rounded-2xl border border-border bg-card text-foreground transition-all hover:border-primary/50 active:scale-95 ${unreadCount > 0 ? "vb-bell-ring" : ""}`}
             >
-              <Bell className="h-5 w-5" />
+              <Bell className="vb-bell-icon h-5 w-5" />
               {unreadCount > 0 && (
-                <span className="absolute -top-1.5 -end-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-extrabold text-white shadow-sm ring-2 ring-background">
+                <span className="vb-bell-badge absolute -top-1.5 -end-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-extrabold text-white shadow-sm ring-2 ring-background">
                   {unreadCount > 9 ? "9+" : unreadCount}
                 </span>
               )}
@@ -177,11 +177,11 @@ export function Navbar() {
             <Link
               href={role === "veterinarian" ? "/veterinarian/notifications" : "/owner/notifications"}
               aria-label={unreadCount > 0 ? `الإشعارات (${unreadCount} غير مقروء)` : "الإشعارات"}
-              className="relative flex h-11 w-11 min-h-11 min-w-11 items-center justify-center rounded-2xl border border-border bg-card text-foreground transition-all active:scale-95"
+              className={`relative flex h-11 w-11 min-h-11 min-w-11 items-center justify-center rounded-2xl border border-border bg-card text-foreground transition-all active:scale-95 ${unreadCount > 0 ? "vb-bell-ring" : ""}`}
             >
-              <Bell className="h-5 w-5" />
+              <Bell className="vb-bell-icon h-5 w-5" />
               {unreadCount > 0 && (
-                <span className="absolute -top-1.5 -end-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-extrabold text-white shadow-sm ring-2 ring-background">
+                <span className="vb-bell-badge absolute -top-1.5 -end-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-extrabold text-white shadow-sm ring-2 ring-background">
                   {unreadCount > 9 ? "9+" : unreadCount}
                 </span>
               )}

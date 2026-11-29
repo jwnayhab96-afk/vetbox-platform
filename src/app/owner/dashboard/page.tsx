@@ -380,7 +380,7 @@ export default function OwnerDashboardPage() {
         </section>
 
         {/* SECTION: UPCOMING REMINDERS & RECENT MEDICAL ACTIVITY */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8">
+        <div className="vb-stagger grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8">
           {/* Reminders check list */}
           <div className="lg:col-span-5">
             <Card className="border-border/70 shadow-md rounded-3xl overflow-hidden h-full">

@@ -81,7 +81,7 @@ export default function VetsDirectoryPage() {
           </div>
 
           {/* Grid */}
-          {loading ? <p className="py-12 text-center text-sm text-muted-foreground">جارٍ تحميل الأطباء...</p> : loadError ? <p role="alert" className="rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">{loadError}</p> : filtered.length === 0 ? <p className="rounded-2xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">لا توجد نتائج مطابقة. جرّب تغيير المحافظة أو التخصص أو التقييم.</p> : <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {loading ? <p className="py-12 text-center text-sm text-muted-foreground">جارٍ تحميل الأطباء...</p> : loadError ? <p role="alert" className="rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">{loadError}</p> : filtered.length === 0 ? <p className="rounded-2xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">لا توجد نتائج مطابقة. جرّب تغيير المحافظة أو التخصص أو التقييم.</p> : <div className="vb-stagger grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filtered.map((vet) => (
               <Card key={vet.id} className="border-border/80 bg-card p-6 space-y-4 hover:border-primary/50 transition-all flex flex-col justify-between">
                 <div>

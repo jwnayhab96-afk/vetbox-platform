@@ -297,7 +297,7 @@ export default function ClinicsDirectoryPage() {
           )}
 
           {/* Clinics Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="vb-stagger grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {rawClinics.length === 0 ? (
               <div className="col-span-full p-10 md:p-12 text-center rounded-3xl border border-dashed border-border bg-card/60 space-y-3">
                 <Building className="h-12 w-12 text-muted-foreground/40 mx-auto mb-1" />
