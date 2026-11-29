@@ -230,3 +230,7 @@
 :root:not(.dark) .vb-hero .bg-clip-text { background-image: linear-gradient(to left, #059669, #064e3b) !important; }
 :root:not(.dark) .vb-hero [class*="bg-lime-300/"] { background-color: rgb(0 182 100 / 0.25); }
 :root:not(.dark) .vb-hero [class*="radial-gradient"] { opacity: 0.5; background-image: radial-gradient(circle at 1px 1px, rgb(0 182 100 / 0.35) 1px, transparent 0); }
+/* الزخارف (باو/أيقونات aria-hidden) تفضل خافتة خلف النص في الوضع الفاتح */
+:root:not(.dark) .vb-hero svg[aria-hidden][class*="text-white/"],
+:root:not(.dark) .vb-hero.vb-hero-rose svg[aria-hidden][class*="text-white/"] { color: rgb(0 182 100 / 0.10); opacity: 1; }
+:root:not(.dark) .vb-hero.vb-hero-rose svg[aria-hidden][class*="text-white/"] { color: rgb(225 29 72 / 0.09); }
