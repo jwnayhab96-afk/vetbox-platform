@@ -108,6 +108,7 @@ export default function PetPassportVerificationClient({ petId }: { petId: string
             idLabel={`ID ${pet.id.slice(0, 8).toUpperCase()}`}
             qrValue={typeof window !== "undefined" ? window.location.href : `https://vetbox.pages.dev/verify/pet-check/?petId=${pet.id}`}
             photoUrl={pet.photo_url}
+            species={pet.species}
             chip={pet.microchip_number}
           />
 
