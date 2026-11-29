@@ -172,3 +172,22 @@
   background: radial-gradient(at 0% 0%, rgba(0, 182, 100, 0.08) 0px, transparent 50%),
               radial-gradient(at 100% 100%, rgba(16, 89, 74, 0.06) 0px, transparent 50%);
 }
+
+/* Micro-interactions: ضغطة خفيفة على الأزرار والكروت اللي بتتضغط */
+@media (prefers-reduced-motion: no-preference) {
+  a[class*="rounded-"], button[class*="rounded-"] {
+    transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease, border-color 150ms ease;
+  }
+  @media (hover: hover) {
+    a[class*="rounded-3xl"]:hover, a[class*="rounded-2xl"][class*="border"]:hover {
+      transform: translateY(-2px);
+    }
+  }
+  a[class*="rounded-"]:active, button[class*="rounded-"]:active {
+    transform: scale(0.97);
+  }
+}
+:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}

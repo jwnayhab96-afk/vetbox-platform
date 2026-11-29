@@ -101,7 +101,7 @@ export default function HomePage() {
         {/* ───────────── HERO: immersive brand panel ───────────── */}
         <section className="relative bg-background pt-3 pb-14 md:pt-5 md:pb-24">
           <div className="container">
-            <div className="relative overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem] md:rounded-[2.75rem] bg-primary text-white shadow-2xl shadow-primary/30 px-4 py-7 sm:px-9 md:px-14 md:py-16 lg:py-20">
+            <div className="relative overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem] md:rounded-[2.75rem] bg-gradient-to-br from-primary via-emerald-600 to-emerald-950 text-white shadow-2xl shadow-primary/30 px-4 py-7 sm:px-9 md:px-14 md:py-16 lg:py-20">
               {/* Layered decoration */}
               <div
                 aria-hidden
@@ -184,6 +184,18 @@ export default function HomePage() {
                           </Button>
                         </Link>
                       </div>
+                    </StaggerItem>
+
+                    {/* قصة المنتج في 3 خطوات */}
+                    <StaggerItem>
+                      <ol className="grid grid-cols-3 gap-2 text-center lg:text-right" aria-label="إزاي بتشتغل المنصة">
+                        {[["١", "سجّل حيوانك"], ["٢", "اربطه بطبيبك"], ["٣", "شارك الـQR وقت الحاجة"]].map(([n, t]) => (
+                          <li key={n} className="relative rounded-2xl border border-white/15 bg-black/15 px-2 py-3 backdrop-blur-sm">
+                            <span className="mx-auto mb-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-white text-sm font-black text-emerald-800 lg:mx-0">{n}</span>
+                            <span className="block text-[11px] font-bold leading-snug text-white/90 sm:text-sm">{t}</span>
+                          </li>
+                        ))}
+                      </ol>
                     </StaggerItem>
 
                     {/* Trust stats — أرقام حقيقية من الداتابيز */}
