@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHero } from "@/components/shared/page-hero";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/shared/navbar";
@@ -38,14 +39,11 @@ export default function LearnPage() {
       <main className="flex-1 py-10 md:py-16">
         <div className="container px-4 sm:px-6 space-y-8">
           {/* Header */}
-          <div className="text-right space-y-2 max-w-2xl">
-            <h1 className="text-3xl md:text-4xl font-extrabold text-foreground font-display">
-              موسوعة المعرفة البيطرية
-            </h1>
-            <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-              إرشادات صحية، بروتوكولات تطعيم، وإسعافات أولية بشكل مبسط، وبنحدّثها باستمرار.
-            </p>
-          </div>
+          <PageHero
+            eyebrow="موسوعة المعرفة"
+            title="موسوعة المعرفة البيطرية"
+            subtitle="إرشادات صحية، بروتوكولات تطعيم، وإسعافات أولية بشكل مبسط، وبنحدّثها باستمرار."
+          />
 
           {/* Search & Categories */}
           <div className="p-4 rounded-2xl bg-card border border-border shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">

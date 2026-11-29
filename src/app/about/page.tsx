@@ -22,13 +22,14 @@ export default function AboutPage() {
 
         <div className="container px-4 sm:px-6 max-w-4xl space-y-10 md:space-y-16 text-right">
           {/* HERO */}
-          <div className="mx-auto flex max-w-2xl flex-col items-center space-y-5 text-center animate-in fade-in slide-in-from-bottom-3 duration-500 motion-reduce:animate-none">
+          <div className="relative mx-auto flex max-w-2xl flex-col items-center space-y-5 overflow-hidden rounded-[2rem] bg-gradient-to-br from-emerald-500 via-emerald-700 to-emerald-950 p-6 text-center text-white shadow-2xl shadow-emerald-950/30 sm:p-10 animate-in fade-in slide-in-from-bottom-3 duration-500 motion-reduce:animate-none">
+            <div aria-hidden className="pointer-events-none absolute inset-0 opacity-25 [background-image:radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.4)_1px,transparent_0)] [background-size:16px_16px]" />
             <div className="rounded-3xl bg-card/70 p-4 shadow-xl shadow-primary/10 ring-1 ring-primary/20 backdrop-blur-sm">
               <Logo size="lg" subtitle="" />
             </div>
-            <h1 className="font-display text-[1.7rem] font-black leading-tight tracking-tight text-foreground sm:text-3xl md:text-5xl">
+            <h1 className="font-display relative text-[2.2rem] font-black leading-tight tracking-tight text-white sm:text-5xl md:text-6xl">
               عن منصة{" "}
-              <span className="block bg-gradient-to-l from-primary to-secondary bg-clip-text text-transparent">
+              <span className="block bg-gradient-to-l from-lime-200 to-white bg-clip-text text-transparent">
                 فيت بوكس <span dir="ltr" className="whitespace-nowrap">(VET BOX)</span>
               </span>
             </h1>
@@ -37,7 +38,7 @@ export default function AboutPage() {
               <span className="h-1 w-2 rounded-full bg-primary/40" />
               <span className="h-1 w-1 rounded-full bg-primary/25" />
             </div>
-            <p className="rounded-full border border-primary/20 bg-primary/5 px-5 py-2 text-sm font-medium leading-relaxed text-muted-foreground md:text-base">
+            <p className="relative rounded-full border border-white/25 bg-white/10 px-5 py-2 text-sm font-medium leading-relaxed text-white/90 md:text-base">
               منظومة الرعاية الصحية البيطرية الرقمية الموحدة في جمهورية مصر العربية
             </p>
           </div>

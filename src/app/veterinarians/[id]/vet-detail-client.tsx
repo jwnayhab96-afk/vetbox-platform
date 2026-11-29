@@ -113,7 +113,11 @@ export default function VetDetailClient({ id: propId }: { id?: string }) {
           </Link>
 
           {/* Profile Card */}
-          <Card className="border-border shadow-xs bg-card p-6 md:p-8">
+          <div aria-hidden className="relative -mb-24 h-40 overflow-hidden rounded-[2rem] bg-gradient-to-br from-emerald-500 via-emerald-700 to-emerald-950 shadow-xl">
+            <div className="absolute inset-0 opacity-25 [background-image:radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.4)_1px,transparent_0)] [background-size:16px_16px]" />
+            <div className="absolute -end-10 -top-16 h-48 w-48 rounded-full bg-lime-300/25 blur-3xl" />
+          </div>
+          <Card className="relative mx-3 border-border shadow-xl bg-card p-6 md:p-8">
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
               <div className="h-24 w-24 md:h-28 md:w-28 rounded-2xl bg-muted overflow-hidden shrink-0 border-2 border-primary/20">
                 {vet.profile?.avatar_url ? (

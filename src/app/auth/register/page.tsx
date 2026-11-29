@@ -94,10 +94,11 @@ function RegisterForm() {
     <div className="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-gradient-to-b from-primary/10 via-background to-background">
       <div className="w-full max-w-lg space-y-6">
         {/* Brand */}
-        <div className="text-center space-y-3 flex flex-col items-center">
-          <Logo size="lg" subtitle="" />
-          <h2 className="text-2xl sm:text-3xl font-black text-foreground leading-snug">إنشاء حساب جديد في فيت بوكس</h2>
-          <p className="text-xs sm:text-sm text-muted-foreground">اختر نوع حسابك للبدء في الرعاية الطبية المنظمة</p>
+        <div className="relative flex flex-col items-center space-y-3 overflow-hidden rounded-[2rem] bg-gradient-to-br from-emerald-500 via-emerald-700 to-emerald-950 p-6 text-center text-white shadow-2xl shadow-emerald-950/30">
+          <div aria-hidden className="pointer-events-none absolute inset-0 opacity-25 [background-image:radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.4)_1px,transparent_0)] [background-size:16px_16px]" />
+          <div className="relative rounded-2xl bg-white p-2.5 shadow-xl"><Logo size="lg" subtitle="" /></div>
+          <h2 className="relative text-3xl sm:text-4xl font-black text-white leading-tight">إنشاء حساب جديد في فيت بوكس</h2>
+          <p className="relative text-xs sm:text-sm text-white/85">اختر نوع حسابك للبدء في الرعاية الطبية المنظمة</p>
         </div>
 
         <Card className="border-border/70 shadow-xl rounded-[2rem] overflow-hidden p-0 gap-0">

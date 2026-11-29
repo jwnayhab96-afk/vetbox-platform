@@ -124,16 +124,17 @@ export default function ClinicsDirectoryPage() {
       <main className="flex-1 py-10 md:py-16">
         <div className="container px-4 sm:px-6 space-y-8">
           {/* Header */}
-          <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-4">
-            <div className="text-right space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold">
+          <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-emerald-500 via-emerald-700 to-emerald-950 p-6 text-white shadow-2xl shadow-emerald-950/30 sm:p-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-4">
+              <div aria-hidden className="pointer-events-none absolute inset-0 opacity-25 [background-image:radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.4)_1px,transparent_0)] [background-size:16px_16px]" />
+            <div className="relative text-right space-y-2 max-w-2xl">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 ring-1 ring-white/25 text-white text-xs font-bold">
                 <MapPin className="h-3.5 w-3.5" />
                 <span>دليل المستشفيات والعيادات البيطرية</span>
               </div>
-              <h1 className="text-3xl md:text-5xl font-black text-foreground font-display">
+              <h1 className="text-4xl sm:text-6xl font-black text-white font-display leading-[1.1]">
                 اكتشف أقرب عيادة بيطرية
               </h1>
-              <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+              <p className="text-sm md:text-base text-white/85 leading-relaxed">
                 {rawClinics.length > 0
                   ? `ابحث في ${rawClinics.length} عيادة ومستشفى بيطري مسجّل في الدليل، واعرف المسافة من موقعك.`
                   : "دليل العيادات والمستشفيات البيطرية في مصر — بنضيف العيادات واحدة واحدة بعد ما نتأكد من بياناتها."}

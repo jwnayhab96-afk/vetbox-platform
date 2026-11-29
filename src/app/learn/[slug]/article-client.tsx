@@ -51,22 +51,23 @@ export default function ArticleDetailClient({ slug: propSlug }: { slug?: string 
 
           {/* Article Header */}
           <article className="space-y-6 text-right">
-            <div className="space-y-3">
-              <div className="flex items-center gap-2">
-                <Badge variant="outline" className="text-xs">
+            <div className="relative space-y-3 overflow-hidden rounded-[2rem] bg-gradient-to-br from-emerald-500 via-emerald-700 to-emerald-950 p-6 text-white shadow-2xl shadow-emerald-950/30 sm:p-10">
+              <div aria-hidden className="pointer-events-none absolute inset-0 opacity-25 [background-image:radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.4)_1px,transparent_0)] [background-size:16px_16px]" />
+              <div className="relative flex items-center gap-2">
+                <Badge variant="outline" className="border-white/40 bg-white/15 text-xs text-white">
                   {article.category === "preventive_care" ? "الرعاية الوقائية والتطعيمات" : article.category === "symptoms" ? "الأعراض المرضية" : "طوارئ"}
                 </Badge>
-                <span className="text-xs text-muted-foreground flex items-center gap-1">
+                <span className="text-xs text-white/80 flex items-center gap-1">
                   <Clock className="h-3 w-3" />
                   {article.read_time_minutes} دقائق قراءة
                 </span>
               </div>
 
-              <h1 className="text-3xl md:text-5xl font-extrabold text-foreground font-display leading-[1.25]">
+              <h1 className="relative text-4xl md:text-6xl font-black text-white font-display leading-[1.15]">
                 {article.title}
               </h1>
 
-              <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
+              <p className="relative text-base md:text-lg text-white/85 leading-relaxed">
                 {article.summary}
               </p>
             </div>
@@ -100,8 +101,8 @@ export default function ArticleDetailClient({ slug: propSlug }: { slug?: string 
             </div>
 
             {/* Medical Disclaimer Banner */}
-            <div className="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-950 space-y-1 mt-10">
-              <span className="font-bold flex items-center gap-1.5 text-amber-900">
+            <div className="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-950 dark:text-amber-100 space-y-1 mt-10">
+              <span className="font-bold flex items-center gap-1.5 text-amber-900 dark:text-amber-200">
                 <AlertTriangle className="h-4 w-4" />
                 إخلاء مسؤولية طبية:
               </span>

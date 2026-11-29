@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHero } from "@/components/shared/page-hero";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Header } from "@/components/shared/header";
@@ -53,6 +54,12 @@ export default function OwnerPetsPage() {
       />
 
       <div className="p-4 sm:p-6 md:p-8 space-y-6 md:space-y-8 max-w-7xl w-full">
+        <PageHero
+          as="h2"
+          eyebrow="دفتر الحيوانات"
+          title="حيواناتك في مكان واحد"
+          subtitle="بطاقة هوية وسجل طبي وQR لكل حيوان."
+        />
         {/* Search & Filter Bar */}
         <div className="relative overflow-hidden rounded-3xl bg-card border border-border/70 shadow-md p-3 sm:p-4 flex flex-col sm:flex-row items-stretch gap-3">
           <div className="pointer-events-none absolute -start-10 -top-12 h-32 w-32 rounded-full bg-primary/5" />

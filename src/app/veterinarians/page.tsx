@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHero } from "@/components/shared/page-hero";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/shared/navbar";
@@ -58,14 +59,11 @@ export default function VetsDirectoryPage() {
       <main className="flex-1 py-10 md:py-16">
         <div className="container px-4 sm:px-6 space-y-8">
           {/* Header */}
-          <div className="text-right space-y-2 max-w-2xl">
-            <h1 className="text-3xl md:text-4xl font-extrabold text-foreground font-display">
-              دليل الأطباء البيطريين
-            </h1>
-            <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-              تواصل مع نخبة من الأطباء البيطريين المرخصين بالنقابة، واستكشف تخصصات الجراحة، الباطنة، والجلدية.
-            </p>
-          </div>
+          <PageHero
+            eyebrow="دليل الأطباء"
+            title="دليل الأطباء البيطريين"
+            subtitle="ابحث عن طبيب بيطري حسب التخصص واتواصل معاه، واربط ملف حيوانك بطبيبك."
+          />
 
           {/* Search */}
           <div className="p-4 rounded-2xl bg-card border border-border shadow-xs space-y-4">
