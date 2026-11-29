@@ -117,7 +117,7 @@ export default function LearnPage() {
                     <img
                       src={art.cover_image_url || ""}
                       alt={art.title}
-                      className="h-full w-full object-cover"
+                      loading="lazy" decoding="async" className="h-full w-full object-cover"
                     />
                     <span className="absolute top-3 right-3 bg-background/90 backdrop-blur-md text-foreground text-[10px] font-bold px-2.5 py-1 rounded-full shadow-xs">
                       {art.species_target === "dogs" ? "كلاب" : art.species_target === "cats" ? "قطط" : art.species_target === "horses" ? "خيول" : "عام"}

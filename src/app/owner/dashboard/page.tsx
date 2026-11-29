@@ -71,8 +71,25 @@ export default function OwnerDashboardPage() {
       if (active && data) setReminders(data);
     };
     load().catch((error) => console.error("Unable to load owner dashboard", error));
-    const refreshTimer = window.setInterval(() => { void refreshReminders(); }, 30_000);
-    return () => { active = false; window.clearInterval(refreshTimer); };
+
+    // تحديث فوري لما التذكيرات تتغير، ومعاه فحص احتياطي كل دقيقتين بدل كل 30 ثانية.
+    const channel = supabase
+      .channel("owner-reminders")
+      .on("postgres_changes", { event: "*", schema: "public", table: "reminders" }, () => {
+        void refreshReminders();
+      })
+      .subscribe();
+    const refreshTimer = window.setInterval(() => { void refreshReminders(); }, 120_000);
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void refreshReminders();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      active = false;
+      window.clearInterval(refreshTimer);
+      document.removeEventListener("visibilitychange", onVisible);
+      void supabase.removeChannel(channel);
+    };
   }, []);
 
   const activeReminders = reminders.filter((r) => !r.is_completed);

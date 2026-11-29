@@ -101,7 +101,7 @@ export default function HomePage() {
         {/* ───────────── HERO: immersive brand panel ───────────── */}
         <section className="relative bg-background pt-3 pb-14 md:pt-5 md:pb-24">
           <div className="container">
-            <div className="relative overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem] md:rounded-[2.75rem] bg-primary text-white shadow-2xl shadow-primary/30 px-5 py-10 sm:px-9 md:px-14 md:py-16 lg:py-20">
+            <div className="relative overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem] md:rounded-[2.75rem] bg-primary text-white shadow-2xl shadow-primary/30 px-4 py-7 sm:px-9 md:px-14 md:py-16 lg:py-20">
               {/* Layered decoration */}
               <div
                 aria-hidden
@@ -115,7 +115,7 @@ export default function HomePage() {
                 className="pointer-events-none absolute -bottom-16 -left-12 h-72 w-72 md:h-[26rem] md:w-[26rem] -rotate-12 text-white/[0.06]"
               />
 
-              <div className="relative z-10 space-y-10 md:space-y-12">
+              <div className="relative z-10 space-y-6 md:space-y-12">
                 {/* Tagline pill */}
                 <FadeIn direction="down" duration={0.4}>
                   <div className="flex justify-center lg:justify-start">
@@ -132,18 +132,18 @@ export default function HomePage() {
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
                   {/* Text column */}
-                  <StaggerContainer className="lg:col-span-7 space-y-7 text-center lg:text-right" staggerChildren={0.1}>
+                  <StaggerContainer className="lg:col-span-7 space-y-4 sm:space-y-7 text-center lg:text-right" staggerChildren={0.1}>
                     <StaggerItem>
-                      <h1 className="text-[2.5rem] sm:text-6xl lg:text-7xl font-black tracking-tight text-white font-display leading-[1.12]">
+                      <h1 className="text-[1.75rem] sm:text-6xl lg:text-7xl font-black tracking-tight text-white font-display leading-[1.18]">
                         كل رعاية حيوانك
-                        <span className="block mt-2 text-transparent bg-clip-text bg-gradient-to-l from-white via-white to-white/60">
+                        <span className="block mt-1 sm:mt-2 text-transparent bg-clip-text bg-gradient-to-l from-white via-white to-white/60">
                           في مكان واحد وبأمان تام
                         </span>
                       </h1>
                     </StaggerItem>
 
                     <StaggerItem>
-                      <p className="text-base sm:text-lg md:text-xl text-white/80 leading-relaxed max-w-2xl mx-auto lg:mx-0 font-normal">
+                      <p className="text-[13px] sm:text-lg md:text-xl text-white/80 leading-relaxed max-w-2xl mx-auto lg:mx-0 font-normal">
                         ملف طبي رقمي موحد، متابعة التطعيمات والجرعات الوقائية، وربط مع طبيبك البيطري. بيانات حيوانك في مكان واحد، متاحة لك ولطبيبك اللي تختاره.
                       </p>
                     </StaggerItem>
@@ -172,13 +172,13 @@ export default function HomePage() {
                     <StaggerItem>
                       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 pt-1">
                         <Link href="/owner/dashboard" className="w-full sm:w-auto">
-                          <Button size="lg" className="w-full sm:w-auto text-base px-8 h-14 shadow-xl shadow-black/25 font-extrabold gap-2.5 rounded-2xl bg-white !text-primary hover:bg-white/90 transition-all hover:scale-[1.02] active:scale-[0.98]">
+                          <Button size="lg" className="w-full sm:w-auto text-[13px] sm:text-base px-5 sm:px-8 h-12 sm:h-14 shadow-xl shadow-black/25 font-extrabold gap-2.5 rounded-2xl bg-white !text-primary hover:bg-white/90 transition-all hover:scale-[1.02] active:scale-[0.98]">
                             <PawPrint className="h-5 w-5" />
                             أنشئ بطاقة الهوية الطبية مجاناً
                           </Button>
                         </Link>
                         <Link href="/veterinarians" className="w-full sm:w-auto">
-                          <Button variant="outline" size="lg" className="w-full sm:w-auto text-base px-7 h-14 gap-2.5 rounded-2xl border-white/35 bg-white/10 backdrop-blur-md !text-white hover:!bg-white/20 hover:!text-white font-bold transition-all hover:scale-[1.02] active:scale-[0.98]">
+                          <Button variant="outline" size="lg" className="w-full sm:w-auto text-[13px] sm:text-base px-5 sm:px-7 h-12 sm:h-14 gap-2 rounded-2xl border-white/35 bg-white/10 backdrop-blur-md !text-white hover:!bg-white/20 hover:!text-white font-bold transition-all hover:scale-[1.02] active:scale-[0.98]">
                             <Stethoscope className="h-5 w-5 text-white" />
                             دليل الأطباء
                           </Button>
@@ -189,8 +189,8 @@ export default function HomePage() {
                     {/* Trust stats — أرقام حقيقية من الداتابيز */}
                     <StaggerItem>
                       <div className="pt-4 grid grid-cols-3 gap-2.5 sm:gap-4 text-xs text-right">
-                        <div className="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md p-3 sm:p-4">
-                          <div className="text-xl sm:text-3xl font-black text-white font-display flex items-baseline">
+                        <div className="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md p-2.5 sm:p-4">
+                          <div className="text-base sm:text-3xl font-black text-white font-display flex items-baseline">
                             {counts.vets === null ? (
                               <span className="text-white/50">—</span>
                             ) : counts.vets > 0 ? (
@@ -199,10 +199,10 @@ export default function HomePage() {
                               <span className="text-lg sm:text-2xl">قريباً</span>
                             )}
                           </div>
-                          <p className="text-white/70 mt-1 leading-snug">طبيب بيطري مسجّل</p>
+                          <p className="text-[10px] sm:text-xs text-white/70 mt-1 leading-snug">طبيب بيطري مسجّل</p>
                         </div>
-                        <div className="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md p-3 sm:p-4">
-                          <div className="text-xl sm:text-3xl font-black text-white font-display flex items-baseline">
+                        <div className="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md p-2.5 sm:p-4">
+                          <div className="text-base sm:text-3xl font-black text-white font-display flex items-baseline">
                             {counts.clinics === null ? (
                               <span className="text-white/50">—</span>
                             ) : counts.clinics > 0 ? (
@@ -211,16 +211,16 @@ export default function HomePage() {
                               <span className="text-lg sm:text-2xl">قريباً</span>
                             )}
                           </div>
-                          <p className="text-white/70 mt-1 leading-snug">عيادة في الدليل</p>
+                          <p className="text-[10px] sm:text-xs text-white/70 mt-1 leading-snug">عيادة في الدليل</p>
                         </div>
-                        <div className="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md p-3 sm:p-4">
-                          <div className="text-xl sm:text-3xl font-black text-white font-display flex items-center gap-1.5">
+                        <div className="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md p-2.5 sm:p-4">
+                          <div className="text-base sm:text-3xl font-black text-white font-display flex items-center gap-1.5">
                             <PulseGlow>
                               <span className="block h-2.5 w-2.5 rounded-full bg-white" />
                             </PulseGlow>
-                            <span>24 / 7</span>
+                            <span dir="ltr">24/7</span>
                           </div>
-                          <p className="text-white/70 mt-1 leading-snug">المنصة شغالة طول اليوم</p>
+                          <p className="text-[10px] sm:text-xs text-white/70 mt-1 leading-snug">المنصة شغالة طول اليوم</p>
                         </div>
                       </div>
                     </StaggerItem>
@@ -284,7 +284,7 @@ export default function HomePage() {
                           </div>
 
                           {/* Vitals */}
-                          <div className="grid grid-cols-3 gap-2 text-center text-xs">
+                          <div className="hidden sm:grid grid-cols-3 gap-2 text-center text-xs">
                             <div className="p-2.5 rounded-xl bg-card border border-border/80 shadow-xs">
                               <span className="text-muted-foreground text-[10px] block">الحرارة الطبيعية</span>
                               <strong className="text-foreground text-[12px] leading-tight font-bold block mt-0.5">يُسجل بعد الكشف</strong>
@@ -300,7 +300,7 @@ export default function HomePage() {
                           </div>
 
                           {/* Timeline preview */}
-                          <div className="space-y-2 pt-1 text-xs">
+                          <div className="hidden sm:block space-y-2 pt-1 text-xs">
                             <div className="flex items-start gap-2.5 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950">
                               <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
                               <div>
@@ -579,7 +579,7 @@ export default function HomePage() {
                           <img
                             src={clinic.cover_image_url || ""}
                             alt={clinic.name_ar || clinic.name}
-                            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                           />
                           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10" />
                           {clinic.is_emergency_247 && (
@@ -600,7 +600,7 @@ export default function HomePage() {
                             <span>{clinic.address}</span>
                           </p>
                           <div className="flex flex-wrap gap-1.5 pt-1">
-                            {clinic.services.slice(0, 3).map((s: string, idx: number) => (
+                            {(Array.isArray(clinic.services) ? clinic.services : []).slice(0, 3).map((s: string, idx: number) => (
                               <span key={idx} className="text-[11px] bg-primary/10 text-primary px-3 py-1 rounded-full font-semibold">
                                 {s}
                               </span>
@@ -673,7 +673,7 @@ export default function HomePage() {
                           <img
                             src={art.cover_image_url || ""}
                             alt={art.title}
-                            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                           />
                           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
                         </div>

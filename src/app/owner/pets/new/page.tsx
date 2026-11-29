@@ -244,9 +244,12 @@ export default function AddPetPage() {
         uploadedPhotoUrl = uploadResult.url;
         uploadedObjectKey = uploadResult.key;
       } catch (uploadError) {
-        await supabase.from("pets").delete().eq("id", newPetId).eq("owner_id", ownerId);
+        // الملف اتحفظ بالفعل، فمش بنمسحه عشان صورة. المستخدم يكمّلها بعدين.
         setLoading(false);
-        window.alert(uploadError instanceof Error ? uploadError.message : "تعذر رفع الصورة.");
+        window.alert(
+          `${uploadError instanceof Error ? uploadError.message : "تعذر رفع الصورة."}\nالملف اتحفظ من غير صورة، وتقدر تضيفها بعدين من صفحة الحيوان.`
+        );
+        router.push(`/owner/pets/detail?id=${encodeURIComponent(newPetId)}`);
         return;
       }
 
@@ -255,14 +258,15 @@ export default function AddPetPage() {
         .eq("id", newPetId)
         .eq("owner_id", ownerId);
       if (photoUpdateError) {
+        // نحاول نشيل الصورة المرفوعة، بس منمسحش ملف الحيوان نفسه.
         await fetch("/api/pet-photo", {
           method: "DELETE",
           headers: { Authorization: `Bearer ${session.access_token}`, "Content-Type": "application/json" },
           body: JSON.stringify({ petId: newPetId, key: uploadedObjectKey }),
         }).catch(() => undefined);
-        await supabase.from("pets").delete().eq("id", newPetId).eq("owner_id", ownerId);
         setLoading(false);
-        window.alert(`تم رفع الصورة لكن تعذر ربطها بملف الحيوان: ${photoUpdateError.message}`);
+        window.alert(`الملف اتحفظ، لكن تعذر ربط الصورة بيه: ${photoUpdateError.message}`);
+        router.push(`/owner/pets/detail?id=${encodeURIComponent(newPetId)}`);
         return;
       }
     }

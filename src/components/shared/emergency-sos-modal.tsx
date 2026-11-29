@@ -22,41 +22,8 @@ export function EmergencySosModal() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<"hospitals" | "firstaid">("hospitals");
 
-  const emergencyHospitals = [
-    {
-      name: "مستشفى النيل البيطري التخصصي",
-      city: "القاهرة الجديدة والتجمع الخامس",
-      address: "شارع التسعين الشمالي، التجمع الخامس",
-      phone: "01234567890",
-      landline: "0227508900",
-      is247: true,
-      hasICU: true,
-      mapsUrl: "https://maps.google.com/?q=New+Cairo+Veterinary+Hospital",
-      specialties: "عناية مركزة، جراحة طوارئ، أشعة وسونار، بنك دم حيوانات",
-    },
-    {
-      name: "مركز واحة الأليف للطوارئ والحالات الحرجة",
-      city: "الشيخ زايد و 6 أكتوبر",
-      address: "ميدان الحصري، المحور المركزي، الجيزة",
-      phone: "01055554433",
-      landline: "0238514230",
-      is247: true,
-      hasICU: true,
-      mapsUrl: "https://maps.google.com/?q=Sheikh+Zayed+Veterinary+Clinic",
-      specialties: "كشف فوري، تسمم، إنعاش قلبي، ولادة متعسرة",
-    },
-    {
-      name: "مركز الإسكندرية لطب وجراحة الخيول والماشية",
-      city: "الإسكندرية والساحل الشمالي",
-      address: "طريق برج العرب، كينج مريوط",
-      phone: "01088776655",
-      landline: "034298100",
-      is247: true,
-      hasICU: true,
-      mapsUrl: "https://maps.google.com/?q=Borg+El+Arab+Veterinary+Clinic",
-      specialties: "طوارئ مغص الخيل (Colic)، جراحة أوتار، ولادات قيصرية، وحدة متنقلة",
-    },
-  ];
+  // القايمة فاضية لحد ما نراجع بيانات مستشفيات الطوارئ الحقيقية.
+  const emergencyHospitals: Array<{ name: string; city: string; address: string; phone: string; landline: string; is247: boolean; hasICU: boolean; mapsUrl: string; specialties: string }> = [];
 
   const firstAidProtocols = [
     {
@@ -106,12 +73,12 @@ export function EmergencySosModal() {
       {/* Quiet floating emergency shortcut */}
       <button
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-4 left-4 z-40 flex h-10 items-center justify-center gap-2 rounded-full border border-rose-200 bg-card/95 px-3 text-rose-700 shadow-md backdrop-blur transition-colors hover:bg-rose-50 focus:outline-none focus:ring-2 focus:ring-rose-400/50 sm:bottom-6 sm:left-6 sm:h-11 sm:px-4 dark:border-rose-900 dark:text-rose-300 dark:hover:bg-rose-950/50"
+        className="fixed bottom-[4.75rem] left-3 z-40 flex h-11 w-11 items-center justify-center gap-2 rounded-full border border-rose-200 bg-card/95 px-0 text-rose-700 shadow-md backdrop-blur transition-colors hover:bg-rose-50 focus:outline-none focus:ring-2 focus:ring-rose-400/50 sm:bottom-6 sm:left-6 sm:h-11 sm:w-auto sm:px-4 dark:border-rose-900 dark:text-rose-300 dark:hover:bg-rose-950/50"
         aria-label="طوارئ بيطرية سريعة 24/7"
         title="طوارئ بيطرية سريعة 24/7"
       >
         <AlertTriangle className="h-4 w-4" />
-        <span className="text-xs font-semibold sm:text-sm">مساعدة طارئة</span>
+        <span className="hidden text-xs font-semibold sm:inline sm:text-sm">مساعدة طارئة</span>
       </button>
 
       {/* Emergency Modal Dialog */}
@@ -133,14 +100,14 @@ export function EmergencySosModal() {
                 <div>
                   <div className="flex items-center gap-2">
                     <h2 className="text-lg sm:text-xl font-black font-display text-white">
-                      مركز الاستجابة للطوارئ البيطرية (24/7)
+                      مساعدة الطوارئ البيطرية
                     </h2>
                     <span className="text-[10px] bg-white text-rose-700 px-2 py-0.5 rounded-full font-bold">
                       مباشر
                     </span>
                   </div>
                   <p className="text-xs text-rose-100 mt-0.5">
-                    اتصال فوري بالمستشفيات المجهزة بغرف عناية مركزة وجراحة طوارئ على مدار الساعة
+                    إسعافات أولية سريعة، ودليل مستشفيات الطوارئ (قيد المراجعة)
                   </p>
                 </div>
               </div>
@@ -165,7 +132,7 @@ export function EmergencySosModal() {
                 }`}
               >
                 <PhoneCall className="h-4 w-4" />
-                <span>مستشفيات الطوارئ 24/7 ({emergencyHospitals.length})</span>
+                <span>مستشفيات الطوارئ 24/7</span>
               </button>
               <button
                 onClick={() => setActiveTab("firstaid")}
@@ -191,6 +158,19 @@ export function EmergencySosModal() {
                     </span>
                   </div>
 
+                  {emergencyHospitals.length === 0 && (
+                    <div className="p-5 rounded-2xl border border-amber-300 bg-amber-50 text-xs text-amber-950 leading-relaxed space-y-2">
+                      <p className="font-bold text-sm">دليل مستشفيات الطوارئ لسه بيتجهز.</p>
+                      <p>
+                        مش بنعرض أرقام ولا عناوين مش متأكدين منها، عشان محدش يتصل برقم غلط في لحظة حرجة. لحد ما نراجع القايمة:
+                      </p>
+                      <ul className="list-disc pr-4 space-y-1">
+                        <li>كلّم عيادتك أو طبيبك البيطري المسجّل عندك.</li>
+                        <li>استخدم دليل العيادات في المنصة، وفيه أرقام العيادات المسجّلة.</li>
+                        <li>لو الحالة تهدد حياة إنسان، اتصل بـ 123.</li>
+                      </ul>
+                    </div>
+                  )}
                   {emergencyHospitals.map((hosp, i) => (
                     <div
                       key={i}
