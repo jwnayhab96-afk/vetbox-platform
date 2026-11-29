@@ -63,7 +63,7 @@ export default function ClinicDetailClient({ id: propId }: { id?: string }) {
                 alt={clinic.name_ar || clinic.name}
                 className="h-full w-full object-cover"
               />) : (
-<div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/15 to-amber-100/50 dark:to-amber-200/10"><ClinicScene className="h-full w-full max-w-[16rem]" /></div>
+<ClinicScene className="h-full w-full !rounded-none !shadow-none !ring-0" />
 )}
               {clinic.is_emergency_247 && (
                 <span className="absolute top-4 right-4 bg-rose-600 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1.5">

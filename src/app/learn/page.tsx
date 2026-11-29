@@ -98,7 +98,7 @@ export default function LearnPage() {
           <div className="vb-stagger grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filtered.length === 0 && (
               <div className="col-span-full p-10 md:p-12 text-center rounded-3xl border border-dashed border-border bg-card/60 space-y-3">
-                <KnowledgeScene className="mx-auto h-32 w-48" />
+                <KnowledgeScene className="mx-auto h-40 w-full max-w-xs" />
                 <h3 className="font-bold text-lg text-foreground">
                   {articles.length === 0 ? "المقالات لسه بتتكتب" : "لا توجد مقالات مطابقة للبحث"}
                 </h3>

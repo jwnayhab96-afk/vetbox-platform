@@ -28,7 +28,7 @@ export default function AboutPage() {
             <div className="rounded-3xl bg-card/70 p-4 shadow-xl shadow-primary/10 ring-1 ring-primary/20 backdrop-blur-sm">
               <Logo size="lg" subtitle="" />
             </div>
-            <AboutScene className="relative h-36 w-56 sm:h-44 sm:w-72" />
+            <AboutScene className="relative h-44 w-full max-w-sm sm:h-52" />
             <h1 className="font-display relative text-[2.2rem] font-black leading-tight tracking-tight text-white sm:text-5xl md:text-6xl">
               عن منصة{" "}
               <span className="block bg-gradient-to-l from-lime-200 to-white bg-clip-text text-transparent">

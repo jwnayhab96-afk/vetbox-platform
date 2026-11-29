@@ -127,7 +127,7 @@ export default function ClinicsDirectoryPage() {
           {/* Header */}
           <div className="relative overflow-hidden rounded-[2rem] vb-hero p-6 text-white shadow-2xl shadow-emerald-950/30 sm:p-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-4">
               <div aria-hidden className="pointer-events-none absolute inset-0 opacity-25 [background-image:radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.4)_1px,transparent_0)] [background-size:16px_16px]" />
-            <div aria-hidden className="vb-art-slot relative order-last mx-auto h-32 w-48 shrink-0 md:order-none md:h-40 md:w-56"><ClinicScene className="h-full w-full" /></div>
+            <div aria-hidden className="vb-art-slot relative order-last h-40 w-full shrink-0 md:order-none md:h-44 md:w-64"><ClinicScene className="h-full w-full" /></div>
             <div className="relative text-right space-y-2 max-w-2xl">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 ring-1 ring-white/25 text-white text-xs font-bold">
                 <MapPin className="h-3.5 w-3.5" />
@@ -302,7 +302,7 @@ export default function ClinicsDirectoryPage() {
           <div className="vb-stagger grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {rawClinics.length === 0 ? (
               <div className="col-span-full p-10 md:p-12 text-center rounded-3xl border border-dashed border-border bg-card/60 space-y-3">
-                <ClinicScene className="mx-auto h-32 w-48" />
+                <ClinicScene className="mx-auto h-40 w-full max-w-xs" />
                 <h3 className="font-bold text-lg text-foreground">الدليل لسه بيتجهز</h3>
                 <p className="text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed">
                   بنضيف العيادات والمستشفيات البيطرية واحدة واحدة بعد ما نتأكد من بياناتها. لو محتاج عيادة دلوقتي، كلّمنا ونساعدك تلاقي أقرب واحدة ليك.
@@ -315,7 +315,7 @@ export default function ClinicsDirectoryPage() {
               </div>
             ) : displayedClinics.length === 0 ? (
               <div className="col-span-full p-12 text-center rounded-3xl border border-dashed border-border bg-card/60">
-                <ClinicScene className="mx-auto h-28 w-44" />
+                <ClinicScene className="mx-auto h-36 w-full max-w-xs" />
                 <h3 className="font-bold text-lg text-foreground">لا توجد عيادات مطابقة للبحث</h3>
                 <p className="text-xs text-muted-foreground mt-1">جرب تغيير الفلتر أو كتابة كلمة بحث أخرى.</p>
               </div>
@@ -331,7 +331,7 @@ export default function ClinicsDirectoryPage() {
                         alt={clinic.name_ar || clinic.name}
                         loading="lazy" decoding="async" className="h-full w-full object-cover"
                       />) : (
-<div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/15 to-amber-100/50 dark:to-amber-200/10"><ClinicScene className="h-full w-full max-w-[16rem]" /></div>
+<ClinicScene className="h-full w-full !rounded-none !shadow-none !ring-0" />
 )}
                       {clinic.is_emergency_247 && (
                         <span className="absolute top-3 right-3 bg-rose-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-md flex items-center gap-1.5">

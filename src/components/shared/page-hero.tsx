@@ -24,7 +24,7 @@ export function PageHero({ eyebrow, title, subtitle, children, className = "", a
         {subtitle && <p className="text-sm leading-relaxed text-white/85 sm:text-lg">{subtitle}</p>}
         {children}
       </div>
-      {art && <div aria-hidden className="vb-art-slot relative mx-auto mt-3 h-32 w-48 sm:absolute sm:bottom-3 sm:end-6 sm:mt-0 sm:h-44 sm:w-64">{art}</div>}
+      {art && <div aria-hidden className="vb-art-slot relative mt-4 h-40 w-full sm:absolute sm:bottom-4 sm:end-6 sm:mt-0 sm:h-48 sm:w-64">{art}</div>}
     </div>
   );
 }
