@@ -122,7 +122,7 @@ export default function ClinicsDirectoryPage() {
       <Navbar />
 
       <main className="flex-1 py-10 md:py-16">
-        <div className="container space-y-8">
+        <div className="container px-4 sm:px-6 space-y-8">
           {/* Header */}
           <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-4">
             <div className="text-right space-y-2 max-w-2xl">

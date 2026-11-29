@@ -10,6 +10,7 @@ import { createClient } from "@/lib/supabase/client";
 import {
   Menu,
   X,
+  Bell,
   Stethoscope,
   BookOpen,
   MapPin,
@@ -22,6 +23,8 @@ import {
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [authUser, setAuthUser] = useState<any>(null);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const [role, setRole] = useState<string>("owner");
   const pathname = usePathname();
 
   useEffect(() => {
@@ -30,6 +33,18 @@ export function Navbar() {
         const supabase = createClient();
         const { data: { user } } = await supabase.auth.getUser();
         setAuthUser(user);
+        if (user) {
+          const [{ data: profile }, { count }] = await Promise.all([
+            supabase.from("profiles").select("role").eq("id", user.id).maybeSingle(),
+            supabase
+              .from("notifications")
+              .select("id", { count: "exact", head: true })
+              .eq("user_id", user.id)
+              .eq("is_read", false),
+          ]);
+          if (profile?.role) setRole(profile.role);
+          setUnreadCount(count ?? 0);
+        }
       } catch {
         // Fallback to guest
       }
@@ -105,6 +120,21 @@ export function Navbar() {
 
         {/* Action Buttons & Fast Dashboard Switches */}
         <div className="hidden sm:flex items-center gap-2.5">
+          {authUser && (
+            <Link
+              href={role === "veterinarian" ? "/veterinarian/notifications" : "/owner/notifications"}
+              aria-label={unreadCount > 0 ? `الإشعارات (${unreadCount} غير مقروء)` : "الإشعارات"}
+              title="الإشعارات"
+              className="relative flex h-11 w-11 min-h-11 min-w-11 items-center justify-center rounded-2xl border border-border bg-card text-foreground transition-all hover:border-primary/50 active:scale-95"
+            >
+              <Bell className="h-5 w-5" />
+              {unreadCount > 0 && (
+                <span className="absolute -top-1.5 -end-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-extrabold text-white shadow-sm ring-2 ring-background">
+                  {unreadCount > 9 ? "9+" : unreadCount}
+                </span>
+              )}
+            </Link>
+          )}
           <Link href="/owner/dashboard">
             <Button variant="outline" size="sm" className="gap-1.5 text-sm min-h-11 px-4 font-semibold rounded-2xl border-border/80 hover:border-primary/50">
               <LayoutDashboard className="h-3.5 w-3.5 text-primary" />
@@ -143,6 +173,20 @@ export function Navbar() {
 
         {/* Mobile Menu Trigger */}
         <div className="flex lg:hidden items-center gap-2">
+          {authUser && (
+            <Link
+              href={role === "veterinarian" ? "/veterinarian/notifications" : "/owner/notifications"}
+              aria-label={unreadCount > 0 ? `الإشعارات (${unreadCount} غير مقروء)` : "الإشعارات"}
+              className="relative flex h-11 w-11 min-h-11 min-w-11 items-center justify-center rounded-2xl border border-border bg-card text-foreground transition-all active:scale-95"
+            >
+              <Bell className="h-5 w-5" />
+              {unreadCount > 0 && (
+                <span className="absolute -top-1.5 -end-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-500 px-1 text-[10px] font-extrabold text-white shadow-sm ring-2 ring-background">
+                  {unreadCount > 9 ? "9+" : unreadCount}
+                </span>
+              )}
+            </Link>
+          )}
           <Link href="/owner/dashboard">
             <Button size="icon" variant="outline" className="h-11 w-11 min-h-11 min-w-11 rounded-2xl bg-card" aria-label="لوحة المربي" title="لوحة المربي">
               <LayoutDashboard className="h-4 w-4 text-primary" />

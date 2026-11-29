@@ -36,7 +36,7 @@ export default function LearnPage() {
       <Navbar />
 
       <main className="flex-1 py-10 md:py-16">
-        <div className="container space-y-8">
+        <div className="container px-4 sm:px-6 space-y-8">
           {/* Header */}
           <div className="text-right space-y-2 max-w-2xl">
             <h1 className="text-3xl md:text-4xl font-extrabold text-foreground font-display">

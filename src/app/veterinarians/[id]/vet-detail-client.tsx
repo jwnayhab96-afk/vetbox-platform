@@ -69,7 +69,7 @@ export default function VetDetailClient({ id: propId }: { id?: string }) {
     return (
       <div className="flex min-h-screen flex-col bg-background">
         <Navbar />
-        <div className="container py-20 text-center space-y-4">
+        <div className="container px-4 sm:px-6 py-20 text-center space-y-4">
           <h2 className="text-xl font-bold">الطبيب غير موجود</h2>
           <Link href="/veterinarians">
             <Button variant="outline">العودة لدليل الأطباء</Button>
@@ -106,7 +106,7 @@ export default function VetDetailClient({ id: propId }: { id?: string }) {
       <Navbar />
 
       <main className="flex-1 py-10 md:py-16">
-        <div className="container max-w-4xl space-y-8">
+        <div className="container px-4 sm:px-6 max-w-4xl space-y-8">
           <Link href="/veterinarians" className="inline-flex items-center gap-1.5 text-xs text-primary font-medium hover:underline">
             <ArrowRight className="h-4 w-4" />
             العودة لكل الأطباء البيطريين

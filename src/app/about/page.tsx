@@ -20,16 +20,16 @@ export default function AboutPage() {
           <PawPrint className="absolute -bottom-10 end-4 h-72 w-72 -rotate-12 text-primary/[0.04]" />
         </div>
 
-        <div className="container max-w-4xl space-y-16 text-right">
+        <div className="container px-4 sm:px-6 max-w-4xl space-y-10 md:space-y-16 text-right">
           {/* HERO */}
           <div className="mx-auto flex max-w-2xl flex-col items-center space-y-5 text-center animate-in fade-in slide-in-from-bottom-3 duration-500 motion-reduce:animate-none">
             <div className="rounded-3xl bg-card/70 p-4 shadow-xl shadow-primary/10 ring-1 ring-primary/20 backdrop-blur-sm">
               <Logo size="lg" subtitle="" />
             </div>
-            <h1 className="font-display text-3xl font-black leading-tight tracking-tight text-foreground md:text-5xl">
+            <h1 className="font-display text-[1.7rem] font-black leading-tight tracking-tight text-foreground sm:text-3xl md:text-5xl">
               عن منصة{" "}
-              <span className="bg-gradient-to-l from-primary to-secondary bg-clip-text text-transparent">
-                فيت بوكس (VET BOX)
+              <span className="block bg-gradient-to-l from-primary to-secondary bg-clip-text text-transparent">
+                فيت بوكس <span dir="ltr" className="whitespace-nowrap">(VET BOX)</span>
               </span>
             </h1>
             <div aria-hidden className="flex items-center gap-2">
