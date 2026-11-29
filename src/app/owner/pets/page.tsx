@@ -1,6 +1,7 @@
 "use client";
 
 import { PageHero } from "@/components/shared/page-hero";
+import { PetsScene } from "@/components/shared/illustrations";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Header } from "@/components/shared/header";
@@ -55,6 +56,7 @@ export default function OwnerPetsPage() {
 
       <div className="p-4 sm:p-6 md:p-8 space-y-6 md:space-y-8 max-w-7xl w-full">
         <PageHero
+          art={<PetsScene className="h-full w-full" />}
           as="h2"
           eyebrow="دفتر الحيوانات"
           title="حيواناتك في مكان واحد"

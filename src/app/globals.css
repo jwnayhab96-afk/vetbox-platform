@@ -305,3 +305,11 @@
 @media (prefers-reduced-motion: reduce) {
   .vb-page, .vb-stagger > *, .vb-reveal, .vb-hero svg[aria-hidden], .dark .vb-hero { animation: none !important; }
 }
+
+/* رسوم الهوية: عائمة بخفة، وبتقف مع reduced-motion */
+@media (prefers-reduced-motion: no-preference) {
+  .vb-art-slot > .vb-art, section > .vb-art, .container .vb-art { animation: vb-art-bob 6s ease-in-out infinite; }
+}
+@keyframes vb-art-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) { .vb-art { animation: none !important; } }
+.vb-art svg { overflow: visible; }

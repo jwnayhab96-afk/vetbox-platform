@@ -1,5 +1,6 @@
 "use client";
 
+import { ClinicScene } from "@/components/shared/illustrations";
 import React, { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/shared/navbar";
@@ -126,6 +127,7 @@ export default function ClinicsDirectoryPage() {
           {/* Header */}
           <div className="relative overflow-hidden rounded-[2rem] vb-hero p-6 text-white shadow-2xl shadow-emerald-950/30 sm:p-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-4">
               <div aria-hidden className="pointer-events-none absolute inset-0 opacity-25 [background-image:radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.4)_1px,transparent_0)] [background-size:16px_16px]" />
+            <div aria-hidden className="vb-art-slot relative order-last mx-auto h-32 w-48 shrink-0 md:order-none md:h-40 md:w-56"><ClinicScene className="h-full w-full" /></div>
             <div className="relative text-right space-y-2 max-w-2xl">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 ring-1 ring-white/25 text-white text-xs font-bold">
                 <MapPin className="h-3.5 w-3.5" />
@@ -300,7 +302,7 @@ export default function ClinicsDirectoryPage() {
           <div className="vb-stagger grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {rawClinics.length === 0 ? (
               <div className="col-span-full p-10 md:p-12 text-center rounded-3xl border border-dashed border-border bg-card/60 space-y-3">
-                <Building className="h-12 w-12 text-muted-foreground/40 mx-auto mb-1" />
+                <ClinicScene className="mx-auto h-32 w-48" />
                 <h3 className="font-bold text-lg text-foreground">الدليل لسه بيتجهز</h3>
                 <p className="text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed">
                   بنضيف العيادات والمستشفيات البيطرية واحدة واحدة بعد ما نتأكد من بياناتها. لو محتاج عيادة دلوقتي، كلّمنا ونساعدك تلاقي أقرب واحدة ليك.
@@ -313,7 +315,7 @@ export default function ClinicsDirectoryPage() {
               </div>
             ) : displayedClinics.length === 0 ? (
               <div className="col-span-full p-12 text-center rounded-3xl border border-dashed border-border bg-card/60">
-                <Building className="h-12 w-12 text-muted-foreground/40 mx-auto mb-3" />
+                <ClinicScene className="mx-auto h-28 w-44" />
                 <h3 className="font-bold text-lg text-foreground">لا توجد عيادات مطابقة للبحث</h3>
                 <p className="text-xs text-muted-foreground mt-1">جرب تغيير الفلتر أو كتابة كلمة بحث أخرى.</p>
               </div>
@@ -322,12 +324,15 @@ export default function ClinicsDirectoryPage() {
                 <Card key={clinic.id} className="overflow-hidden border-border/80 hover:border-primary/50 transition-all rounded-3xl flex flex-col justify-between shadow-xs hover:shadow-md">
                   <div>
                     <div className="h-48 w-full bg-muted relative overflow-hidden">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
+                      {clinic.cover_image_url ? (
+
+<img
                         src={clinic.cover_image_url || ""}
                         alt={clinic.name_ar || clinic.name}
                         loading="lazy" decoding="async" className="h-full w-full object-cover"
-                      />
+                      />) : (
+<div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/15 to-amber-100/50 dark:to-amber-200/10"><ClinicScene className="h-full w-full max-w-[16rem]" /></div>
+)}
                       {clinic.is_emergency_247 && (
                         <span className="absolute top-3 right-3 bg-rose-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-md flex items-center gap-1.5">
                           <span className="h-2 w-2 rounded-full bg-white animate-pulse" />

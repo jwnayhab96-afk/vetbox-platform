@@ -1,6 +1,7 @@
 "use client";
 
 import { PageHero } from "@/components/shared/page-hero";
+import { ArticleCover, KnowledgeScene } from "@/components/shared/illustrations";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/shared/navbar";
@@ -40,6 +41,7 @@ export default function LearnPage() {
         <div className="container px-4 sm:px-6 space-y-8">
           {/* Header */}
           <PageHero
+          art={<KnowledgeScene className="h-full w-full" />}
             eyebrow="موسوعة المعرفة"
             title="موسوعة المعرفة البيطرية"
             subtitle="إرشادات صحية، بروتوكولات تطعيم، وإسعافات أولية بشكل مبسط، وبنحدّثها باستمرار."
@@ -96,7 +98,7 @@ export default function LearnPage() {
           <div className="vb-stagger grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filtered.length === 0 && (
               <div className="col-span-full p-10 md:p-12 text-center rounded-3xl border border-dashed border-border bg-card/60 space-y-3">
-                <BookOpen className="h-12 w-12 text-muted-foreground/40 mx-auto" />
+                <KnowledgeScene className="mx-auto h-32 w-48" />
                 <h3 className="font-bold text-lg text-foreground">
                   {articles.length === 0 ? "المقالات لسه بتتكتب" : "لا توجد مقالات مطابقة للبحث"}
                 </h3>
@@ -111,12 +113,15 @@ export default function LearnPage() {
               <Card key={art.id} className="overflow-hidden border-border/80 bg-card hover:border-primary/50 transition-all flex flex-col justify-between">
                 <div>
                   <div className="h-48 w-full bg-muted relative overflow-hidden">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    {art.cover_image_url ? (
+
+<img
                       src={art.cover_image_url || ""}
                       alt={art.title}
                       loading="lazy" decoding="async" className="h-full w-full object-cover"
-                    />
+                    />) : (
+<ArticleCover className="h-full w-full" />
+)}
                     <span className="absolute top-3 right-3 bg-background/90 backdrop-blur-md text-foreground text-[10px] font-bold px-2.5 py-1 rounded-full shadow-xs">
                       {art.species_target === "dogs" ? "كلاب" : art.species_target === "cats" ? "قطط" : art.species_target === "horses" ? "خيول" : "عام"}
                     </span>

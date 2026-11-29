@@ -8,10 +8,11 @@ type Props = {
   children?: React.ReactNode;
   className?: string;
   as?: "h1" | "h2";
+  art?: React.ReactNode;
 };
 
 /** هيرو غامق موحد لصفحات القوائم: تدرج، نقط، علامة مائية، وعنوان كبير. */
-export function PageHero({ eyebrow, title, subtitle, children, className = "", as: Tag = "h1" }: Props) {
+export function PageHero({ eyebrow, title, subtitle, children, className = "", as: Tag = "h1", art }: Props) {
   return (
     <div className={`relative overflow-hidden rounded-[2rem] vb-hero p-6 text-right text-white shadow-2xl shadow-emerald-950/30 sm:p-10 ${className}`}>
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-25 [background-image:radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.4)_1px,transparent_0)] [background-size:16px_16px]" />
@@ -23,6 +24,7 @@ export function PageHero({ eyebrow, title, subtitle, children, className = "", a
         {subtitle && <p className="text-sm leading-relaxed text-white/85 sm:text-lg">{subtitle}</p>}
         {children}
       </div>
+      {art && <div aria-hidden className="vb-art-slot relative mx-auto mt-3 h-32 w-48 sm:absolute sm:bottom-3 sm:end-6 sm:mt-0 sm:h-44 sm:w-64">{art}</div>}
     </div>
   );
 }

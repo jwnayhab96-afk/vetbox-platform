@@ -1,5 +1,6 @@
 "use client";
 
+import { ArticleCover, ClinicScene, KnowledgeScene, PetsScene } from "@/components/shared/illustrations";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { PetIdCard } from "@/components/shared/pet-id-card";
@@ -423,6 +424,7 @@ export default function HomePage() {
           <div aria-hidden className="pointer-events-none absolute -start-20 bottom-0 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl" />
           <div className="container">
             <FadeIn className="text-center max-w-2xl mx-auto space-y-4 mb-14 md:mb-20">
+              <PetsScene className="mx-auto h-36 w-56 md:h-44 md:w-72" />
               <Badge variant="outline" className="text-xs px-4 py-1.5 font-bold rounded-full border-primary/30 bg-primary/5 text-primary">
                 بساطة وفاعلية في 3 خطوات
               </Badge>
@@ -487,6 +489,7 @@ export default function HomePage() {
           <div aria-hidden className="pointer-events-none absolute -end-24 top-10 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
           <div aria-hidden className="pointer-events-none absolute -start-20 bottom-0 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl" />
           <div className="container">
+            <ClinicScene className="mx-auto mb-6 h-36 w-56 md:hidden" />
             <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-5 mb-10 md:mb-12">
               <div className="space-y-3 text-right">
                 <span className="block h-1.5 w-14 rounded-full bg-primary" />
@@ -530,12 +533,15 @@ export default function HomePage() {
                     <Card className="group overflow-hidden border-border/70 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 transition-all rounded-[1.75rem] flex flex-col justify-between h-full shadow-sm">
                       <div>
                         <div className="h-52 w-full bg-muted overflow-hidden relative">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
+                          {clinic.cover_image_url ? (
+
+<img
                             src={clinic.cover_image_url || ""}
                             alt={clinic.name_ar || clinic.name}
                             loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                          />
+                          />) : (
+<div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/15 to-amber-100/50 dark:to-amber-200/10"><ClinicScene className="h-full w-full max-w-[16rem]" /></div>
+)}
                           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10" />
                           {clinic.is_emergency_247 && (
                             <div className="absolute top-3 right-3">
@@ -588,6 +594,7 @@ export default function HomePage() {
           <div aria-hidden className="pointer-events-none absolute -end-24 top-10 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
           <div aria-hidden className="pointer-events-none absolute -start-20 bottom-0 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl" />
           <div className="container">
+            <KnowledgeScene className="mx-auto mb-6 h-36 w-56 md:hidden" />
             <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-5 mb-10 md:mb-12">
               <div className="space-y-3 text-right">
                 <span className="block h-1.5 w-14 rounded-full bg-secondary" />
@@ -626,12 +633,15 @@ export default function HomePage() {
                     <Card className="group overflow-hidden border-border/70 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 transition-all rounded-[1.75rem] flex flex-col justify-between h-full shadow-sm">
                       <div>
                         <div className="h-48 w-full bg-muted overflow-hidden relative">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
+                          {art.cover_image_url ? (
+
+<img
                             src={art.cover_image_url || ""}
                             alt={art.title}
                             loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                          />
+                          />) : (
+<ArticleCover className="h-full w-full" />
+)}
                           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
                         </div>
                         <div className="p-5 md:p-6 space-y-3 text-right">

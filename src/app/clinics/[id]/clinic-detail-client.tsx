@@ -1,5 +1,6 @@
 "use client";
 
+import { ClinicScene } from "@/components/shared/illustrations";
 import React, { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
@@ -55,12 +56,15 @@ export default function ClinicDetailClient({ id: propId }: { id?: string }) {
           {/* Hero Banner */}
           <div className="rounded-3xl overflow-hidden border border-border shadow-sm bg-card">
             <div className="h-64 md:h-80 w-full relative bg-muted overflow-hidden">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              {clinic.cover_image_url ? (
+
+<img
                 src={clinic.cover_image_url || ""}
                 alt={clinic.name_ar || clinic.name}
                 className="h-full w-full object-cover"
-              />
+              />) : (
+<div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/15 to-amber-100/50 dark:to-amber-200/10"><ClinicScene className="h-full w-full max-w-[16rem]" /></div>
+)}
               {clinic.is_emergency_247 && (
                 <span className="absolute top-4 right-4 bg-rose-600 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1.5">
                   <Clock className="h-4 w-4" />

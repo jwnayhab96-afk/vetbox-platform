@@ -1,5 +1,6 @@
 "use client";
 
+import { AuthScene } from "@/components/shared/illustrations";
 import React, { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -122,6 +123,7 @@ function LoginForm() {
           <div className="relative flex flex-col items-center space-y-3 overflow-hidden rounded-[2rem] vb-hero p-6 text-center text-white shadow-2xl shadow-emerald-950/30 lg:hidden">
             <div aria-hidden className="pointer-events-none absolute inset-0 opacity-25 [background-image:radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.4)_1px,transparent_0)] [background-size:16px_16px]" />
             <div className="relative rounded-2xl bg-white p-2.5 shadow-xl"><Logo size="lg" subtitle="" /></div>
+            <AuthScene className="relative h-32 w-48" />
             <h2 className="relative text-3xl sm:text-4xl font-black text-white font-display">تسجيل الدخول إلى حسابك</h2>
             <p className="relative text-sm text-white/85">تابع السجلات الطبية لحيواناتك وتواصل مع طبيبك البيطري</p>
           </div>

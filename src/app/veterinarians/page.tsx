@@ -1,6 +1,7 @@
 "use client";
 
 import { PageHero } from "@/components/shared/page-hero";
+import { VetScene } from "@/components/shared/illustrations";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/shared/navbar";
@@ -60,6 +61,7 @@ export default function VetsDirectoryPage() {
         <div className="container px-4 sm:px-6 space-y-8">
           {/* Header */}
           <PageHero
+          art={<VetScene className="h-full w-full" />}
             eyebrow="دليل الأطباء"
             title="دليل الأطباء البيطريين"
             subtitle="ابحث عن طبيب بيطري حسب التخصص واتواصل معاه، واربط ملف حيوانك بطبيبك."

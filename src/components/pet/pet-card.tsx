@@ -7,6 +7,7 @@ import { calculateAge, SPECIES_LABELS } from "@/lib/utils";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { SpeciesIcon } from "@/components/pet/species-icon";
+import { PetAvatar } from "@/components/shared/illustrations";
 import { HealthIndicator } from "@/components/pet/health-indicator";
 import { ScaleOnHover } from "@/components/ui/motion";
 import { PetIdCardModal } from "@/components/pet/pet-id-card-modal";
@@ -37,9 +38,7 @@ export function PetCard({ pet, nextReminder, hasRecentExam = false }: PetCardPro
                   className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
                 />
               ) : (
-                <div className="flex h-full w-full items-center justify-center bg-primary/5 text-primary">
-                  <SpeciesIcon species={pet.species} className="h-16 w-16 opacity-40 group-hover:scale-110 transition-transform duration-300" />
-                </div>
+                <PetAvatar species={pet.species} className="h-full w-full transition-transform duration-500 group-hover:scale-105" />
               )}
               <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/25 to-transparent" />
               <div className="absolute top-3 start-3 max-w-[55%]">

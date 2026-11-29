@@ -7,6 +7,7 @@ import { Header } from "@/components/shared/header";
 import { TimelineItem } from "@/components/medical/timeline-item";
 import { HealthIndicator } from "@/components/pet/health-indicator";
 import { SpeciesIcon } from "@/components/pet/species-icon";
+import { PetAvatar } from "@/components/shared/illustrations";
 import { PetIdCardModal } from "@/components/pet/pet-id-card-modal";
 import { PrescriptionModal } from "@/components/medical/prescription-modal";
 import { WellnessGauge } from "@/components/pet/wellness-gauge";
@@ -255,9 +256,7 @@ export default function PetDetailClient({ id: propId }: { id?: string }) {
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={pet.photo_url} alt={pet.name} className="h-full w-full object-cover" />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/15 to-secondary/15 text-primary">
-                          <SpeciesIcon species={pet.species} className="h-14 w-14 opacity-50" />
-                        </div>
+                        <PetAvatar species={pet.species} className="h-full w-full" />
                       )}
                     </div>
                   </div>
