@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import OnboardingProgress from "@/components/OnboardingProgress";
-import MedicalTimeline from "@/components/MedicalTimeline";
 import { createClient } from "@/lib/supabase/client";
+import { EmptyIllustration } from "@/components/shared/empty-illustration";
+import { OnboardingChecklist } from "@/components/shared/onboarding-checklist";
 import Link from "next/link";
 import { Header } from "@/components/shared/header";
 import { PetCard } from "@/components/pet/pet-card";
@@ -72,13 +72,30 @@ export default function OwnerDashboardPage() {
       if (active && data) setReminders(data);
     };
     load().catch((error) => console.error("Unable to load owner dashboard", error));
-    const refreshTimer = window.setInterval(() => { void refreshReminders(); }, 30_000);
-    return () => { active = false; window.clearInterval(refreshTimer); };
+
+    // تحديث فوري لما التذكيرات تتغير، ومعاه فحص احتياطي كل دقيقتين بدل كل 30 ثانية.
+    const channel = supabase
+      .channel("owner-reminders")
+      .on("postgres_changes", { event: "*", schema: "public", table: "reminders" }, () => {
+        void refreshReminders();
+      })
+      .subscribe();
+    const refreshTimer = window.setInterval(() => { void refreshReminders(); }, 120_000);
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void refreshReminders();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      active = false;
+      window.clearInterval(refreshTimer);
+      document.removeEventListener("visibilitychange", onVisible);
+      void supabase.removeChannel(channel);
+    };
   }, []);
 
-  const nextReminder = reminders.filter(r => !r.is_completed).sort((a,b)=> new Date(a.due_date).getTime() - new Date(b.due_date).getTime())[0] || null;
-  const overdueReminders = reminders.filter(r => !r.is_completed && new Date(r.due_date) < new Date());
-  const lastVetVisit = visits.filter(v => v.author_role === 'veterinarian').sort((a,b)=> new Date(b.visit_date).getTime() - new Date(a.visit_date).getTime())[0] || null;
+  const activeReminders = reminders.filter((r) => !r.is_completed);
+  const connectedLinks = links;
+  const allVisits = visits;
   const today = new Date().toISOString().slice(0, 10);
   const nextReminder = activeReminders.filter((r) => r.due_date >= today).sort((a, b) => a.due_date.localeCompare(b.due_date))[0];
   const overdueReminders = activeReminders.filter((r) => r.due_date < today);
@@ -115,58 +132,60 @@ export default function OwnerDashboardPage() {
           { label: "تابع المواعيد الطبية", href: "/owner/reminders", done: reminders.length > 0 },
         ]} />
 
-        <section className="grid gap-3 sm:grid-cols-3" aria-label="ملخص الرعاية">
-          <div className="rounded-2xl border border-border bg-card p-4 text-right">
-            <p className="text-xs text-muted-foreground">أقرب موعد أو جرعة</p>
-            {nextReminder ? <><p className="mt-1 font-bold">{nextReminder.title}</p><p className="mt-1 text-xs text-primary">{formatArabicDate(nextReminder.due_date)}</p></> : <Link href="/owner/reminders" className="mt-1 block text-sm font-semibold text-primary">لا يوجد موعد قادم — أضف تذكيرًا</Link>}
-          </div>
-          <div className="rounded-2xl border border-border bg-card p-4 text-right">
-            <p className="text-xs text-muted-foreground">آخر زيارة بيطرية</p>
-            {lastVetVisit ? <><p className="mt-1 font-bold">{pets.find((pet) => pet.id === lastVetVisit.pet_id)?.name || "حيوانك"}</p><p className="mt-1 text-xs text-muted-foreground">{formatArabicDate(lastVetVisit.visit_date)}</p></> : <Link href="/veterinarians" className="mt-1 block text-sm font-semibold text-primary">لا توجد زيارة موثقة بعد — ابحث عن طبيب</Link>}
-          </div>
-          <div className={`rounded-2xl border p-4 text-right ${overdueReminders.length ? "border-amber-300 bg-amber-50" : "border-border bg-card"}`}>
-            <p className="text-xs text-muted-foreground">حالة المتابعة</p>
-            <p className="mt-1 font-bold">{overdueReminders.length ? `${overdueReminders.length} موعد متأخر` : pets.length ? "لا توجد مواعيد متأخرة" : "أضف حيوانًا لبدء المتابعة"}</p>
-            {overdueReminders.length > 0 && <Link href="/owner/reminders" className="mt-1 inline-block text-xs font-semibold text-amber-800 underline">راجع المواعيد المتأخرة</Link>}
+        {/* كارت "النهارده": أهم حاجة في مكان واحد بدل تكرار الملخص والتنبيه */}
+        <section aria-label="النهارده" className={`relative overflow-hidden rounded-[2rem] p-6 text-right text-white shadow-2xl ${overdueReminders.length ? "vb-hero vb-hero-rose shadow-rose-900/30" : "vb-hero shadow-emerald-900/30"}`}>
+          <div aria-hidden className="pointer-events-none absolute inset-0 opacity-25 [background-image:radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.4)_1px,transparent_0)] [background-size:16px_16px]" />
+          <PawPrint aria-hidden className="pointer-events-none absolute -bottom-10 -start-8 h-52 w-52 -rotate-12 text-white/10" />
+          <div aria-hidden className="pointer-events-none absolute -end-10 -top-16 h-48 w-48 rounded-full bg-white/20 blur-3xl" />
+          <div className="relative space-y-3">
+            <div className="flex items-center justify-between gap-3">
+              <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold bg-white/20 text-white ring-1 ring-white/30`}>
+                <Clock className="h-3.5 w-3.5" />
+                {overdueReminders.length ? "محتاج انتباه النهارده" : "النهارده"}
+              </span>
+              {activeReminders.length > 0 && <span className="text-xs text-white/75">{activeReminders.length} تذكير مفتوح</span>}
+            </div>
+            {overdueReminders.length > 0 ? (
+              <>
+                <h2 className="font-display text-3xl font-black leading-tight text-white">{overdueReminders[0].title}{overdueReminders[0].pet_name ? ` • ${overdueReminders[0].pet_name}` : ""}</h2>
+                <p className="text-sm text-white/85">متأخر من {formatArabicDate(overdueReminders[0].due_date)}{overdueReminders.length > 1 ? ` (و${overdueReminders.length - 1} مواعيد متأخرة تانية)` : ""}</p>
+              </>
+            ) : nextReminder ? (
+              <>
+                <h2 className="font-display text-3xl font-black leading-tight text-white">{nextReminder.title}{nextReminder.pet_name ? ` • ${nextReminder.pet_name}` : ""}</h2>
+                <p className="text-sm text-white/85">أقرب موعد: {formatArabicDate(nextReminder.due_date)}</p>
+              </>
+            ) : (
+              <>
+                <h2 className="font-display text-3xl font-black leading-tight text-white">{pets.length ? "مفيش مواعيد قدامك" : "ابدأ بإضافة أول حيوان"}</h2>
+                <p className="text-sm text-white/80">{pets.length ? "ضيف تذكير بالتطعيم أو الجرعة الجاية عشان متفوتش حاجة." : "ملف طبي رقمي وQR يتشارك مع الدكتور في دقيقتين."}</p>
+              </>
+            )}
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <Link href={pets.length ? "/owner/reminders" : "/owner/pets/new"} className="inline-flex min-h-11 flex-1 items-center justify-center rounded-2xl bg-white px-5 text-sm font-extrabold text-emerald-900 shadow-lg transition-transform active:scale-95 sm:flex-none">
+                {pets.length ? (overdueReminders.length ? "راجع المواعيد" : "كل المواعيد") : "إضافة حيوان"}
+              </Link>
+              {lastVetVisit && (
+                <span className="text-xs text-white/75">آخر زيارة: {pets.find((pet) => pet.id === lastVetVisit.pet_id)?.name || "حيوانك"} • {formatArabicDate(lastVetVisit.visit_date)}</span>
+              )}
+            </div>
           </div>
         </section>
 
-        {/* Support link */}
-        <div className="mt-6 text-right">
-          <Link href="/support" className="text-primary underline">دعم / تقارير الأخطاء</Link>
+        <div className="-mt-2 flex flex-wrap items-center gap-2 text-right">
+          {pets.length > 0 && (
+            <Link
+              href={`/owner/pets/detail?id=${encodeURIComponent(pets[0].id)}`}
+              className="inline-flex min-h-11 items-center rounded-full bg-primary/10 px-4 text-sm font-bold text-primary"
+            >
+              افتح الملف الطبي لـ {pets[0].name}
+            </Link>
+          )}
+          <Link href="/support" className="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 text-sm font-semibold text-muted-foreground">
+            دعم / تقارير الأخطاء
+          </Link>
         </div>
-        {/* Medical timeline for first pet */}
-        {pets.length > 0 && (
-          <MedicalTimeline petId={pets[0].id} />
-        )}
 
-        {activeReminders.length > 0 && (
-          <FadeIn direction="down" duration={0.4}>
-            <div className="relative overflow-hidden rounded-3xl border border-amber-300/60 border-s-[6px] border-s-amber-500 bg-amber-50 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-right shadow-sm">
-              <div className="pointer-events-none absolute -start-10 -top-10 h-32 w-32 rounded-full bg-amber-400/20" />
-              <div className="relative flex items-center gap-3.5 min-w-0">
-                <PulseGlow color="rgba(245, 158, 11, 0.4)">
-                  <div className="h-12 w-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-md">
-                    <Clock className="h-6 w-6" />
-                  </div>
-                </PulseGlow>
-                <div className="min-w-0">
-                  <span className="font-extrabold text-sm sm:text-base text-amber-950 block leading-relaxed">
-                    لديك {activeReminders.length} تذكيرات طبية قادمة ومستحقة:
-                  </span>
-                  <span className="text-xs sm:text-sm text-amber-900/80 block truncate">
-                    {activeReminders[0].title} {activeReminders[0].pet_name && `• لـ ${activeReminders[0].pet_name}`}
-                  </span>
-                </div>
-              </div>
-              <Link href="/owner/reminders" className="relative w-full sm:w-auto shrink-0">
-                <Button size="sm" variant="outline" className="w-full sm:w-auto min-h-12 px-5 rounded-xl text-sm bg-white text-amber-900 border-amber-300 font-bold transition-all hover:scale-105 active:scale-95">
-                  عرض كل المواعيد
-                </Button>
-              </Link>
-            </div>
-          </FadeIn>
-        )}
 
         {/* QUICK ACTIONS: APP-STYLE TILES */}
         <StaggerContainer className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4" staggerChildren={0.06}>
@@ -246,12 +265,12 @@ export default function OwnerDashboardPage() {
           <div className="pointer-events-none absolute -end-12 -bottom-24 h-64 w-64 rounded-full bg-black/10" />
           <StaggerContainer className="relative grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4" staggerChildren={0.07}>
             <StaggerItem>
-              <div className="h-full rounded-2xl bg-white/10 border border-white/20 backdrop-blur-sm p-4 flex flex-col gap-3 text-right">
+              <div className="h-full rounded-2xl bg-white/10 border border-white/20 backdrop-blur-sm p-3 sm:p-4 flex flex-col gap-2 sm:gap-3 text-right">
                 <div className="h-10 w-10 rounded-xl bg-white/20 flex items-center justify-center">
                   <PawPrint className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="text-3xl font-black leading-none">
+                  <h3 className="text-2xl sm:text-3xl font-black leading-none">
                     <AnimatedCounter to={pets.length} duration={1.2} />
                   </h3>
                   <p className="text-xs sm:text-sm text-white/85 font-semibold mt-1.5">الحيوانات المسجلة</p>
@@ -260,12 +279,12 @@ export default function OwnerDashboardPage() {
             </StaggerItem>
 
             <StaggerItem>
-              <div className="h-full rounded-2xl bg-amber-400/25 border border-amber-200/50 backdrop-blur-sm p-4 flex flex-col gap-3 text-right">
+              <div className="h-full rounded-2xl bg-amber-400/25 border border-amber-200/50 backdrop-blur-sm p-3 sm:p-4 flex flex-col gap-2 sm:gap-3 text-right">
                 <div className="h-10 w-10 rounded-xl bg-amber-400 text-amber-950 flex items-center justify-center">
                   <CalendarCheck className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="text-3xl font-black leading-none text-amber-100">
+                  <h3 className="text-2xl sm:text-3xl font-black leading-none text-amber-100">
                     <AnimatedCounter to={activeReminders.length} duration={1.2} />
                   </h3>
                   <p className="text-xs sm:text-sm text-white/85 font-semibold mt-1.5">التذكيرات المستحقة</p>
@@ -274,12 +293,12 @@ export default function OwnerDashboardPage() {
             </StaggerItem>
 
             <StaggerItem>
-              <div className="h-full rounded-2xl bg-white/10 border border-white/20 backdrop-blur-sm p-4 flex flex-col gap-3 text-right">
+              <div className="h-full rounded-2xl bg-white/10 border border-white/20 backdrop-blur-sm p-3 sm:p-4 flex flex-col gap-2 sm:gap-3 text-right">
                 <div className="h-10 w-10 rounded-xl bg-white/20 flex items-center justify-center">
                   <Activity className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="text-3xl font-black leading-none">
+                  <h3 className="text-2xl sm:text-3xl font-black leading-none">
                     <AnimatedCounter to={allVisits.length} duration={1.2} />
                   </h3>
                   <p className="text-xs sm:text-sm text-white/85 font-semibold mt-1.5">الكشوفات الطبية</p>
@@ -288,12 +307,12 @@ export default function OwnerDashboardPage() {
             </StaggerItem>
 
             <StaggerItem>
-              <div className="h-full rounded-2xl bg-white/10 border border-white/20 backdrop-blur-sm p-4 flex flex-col gap-3 text-right">
+              <div className="h-full rounded-2xl bg-white/10 border border-white/20 backdrop-blur-sm p-3 sm:p-4 flex flex-col gap-2 sm:gap-3 text-right">
                 <div className="h-10 w-10 rounded-xl bg-white/20 flex items-center justify-center">
                   <Stethoscope className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="text-3xl font-black leading-none">
+                  <h3 className="text-2xl sm:text-3xl font-black leading-none">
                     <AnimatedCounter to={connectedLinks.filter((l) => l.status === "accepted").length} duration={1.2} />
                   </h3>
                   <p className="text-xs sm:text-sm text-white/85 font-semibold mt-1.5">الأطباء المربوطين</p>
@@ -327,6 +346,7 @@ export default function OwnerDashboardPage() {
 
           {pets.length === 0 ? (
             <div className="rounded-3xl border-2 border-dashed border-primary/25 bg-card p-2">
+              <div className="flex justify-center pt-4"><EmptyIllustration kind="pets" /></div>
               <EmptyState
                 icon={PawPrint}
                 title="لسه مفيش حيوانات مضافة"
@@ -360,7 +380,7 @@ export default function OwnerDashboardPage() {
         </section>
 
         {/* SECTION: UPCOMING REMINDERS & RECENT MEDICAL ACTIVITY */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8">
+        <div className="vb-stagger grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8">
           {/* Reminders check list */}
           <div className="lg:col-span-5">
             <Card className="border-border/70 shadow-md rounded-3xl overflow-hidden h-full">
@@ -379,9 +399,7 @@ export default function OwnerDashboardPage() {
               <CardContent className="p-3 sm:p-4 space-y-2.5">
                 {reminders.length === 0 ? (
                   <div className="flex flex-col items-center gap-3 py-10 text-center">
-                    <div className="h-14 w-14 rounded-2xl bg-muted flex items-center justify-center">
-                      <CalendarCheck className="h-7 w-7 text-muted-foreground/60" />
-                    </div>
+                    <EmptyIllustration kind="reminders" />
                     <p className="text-sm text-muted-foreground">لا توجد تذكيرات مسجلة حالياً.</p>
                   </div>
                 ) : (
@@ -412,7 +430,7 @@ export default function OwnerDashboardPage() {
                           {rem.pet_name ? (
                             <span className="text-xs text-primary font-semibold truncate">{rem.pet_name}</span>
                           ) : <span />}
-                          <span className="text-[11px] text-muted-foreground font-mono shrink-0 whitespace-nowrap rounded-full bg-muted px-2.5 py-0.5">{rem.due_date}</span>
+                          <span className={`text-[11px] shrink-0 whitespace-nowrap rounded-full px-2.5 py-0.5 font-semibold ${!rem.is_completed && rem.due_date < today ? "bg-rose-100 text-rose-700" : "bg-muted text-muted-foreground"}`}>{!rem.is_completed && rem.due_date < today ? "متأخر • " : ""}{formatArabicDate(rem.due_date)}</span>
                         </div>
                       </div>
                     </div>
@@ -437,9 +455,7 @@ export default function OwnerDashboardPage() {
               <CardContent className="p-4 sm:p-5">
                 {allVisits.length === 0 ? (
                   <div className="flex flex-col items-center gap-3 py-10 text-center">
-                    <div className="h-14 w-14 rounded-2xl bg-muted flex items-center justify-center">
-                      <Activity className="h-7 w-7 text-muted-foreground/60" />
-                    </div>
+                    <EmptyIllustration kind="visits" />
                     <p className="text-sm text-muted-foreground">لم يتم تسجيل أي كشوفات أو ملاحظات طبية بعد.</p>
                   </div>
                 ) : (

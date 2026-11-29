@@ -69,7 +69,7 @@ export default function VetDetailClient({ id: propId }: { id?: string }) {
     return (
       <div className="flex min-h-screen flex-col bg-background">
         <Navbar />
-        <div className="container py-20 text-center space-y-4">
+        <div className="container px-4 sm:px-6 py-20 text-center space-y-4">
           <h2 className="text-xl font-bold">الطبيب غير موجود</h2>
           <Link href="/veterinarians">
             <Button variant="outline">العودة لدليل الأطباء</Button>
@@ -106,14 +106,18 @@ export default function VetDetailClient({ id: propId }: { id?: string }) {
       <Navbar />
 
       <main className="flex-1 py-10 md:py-16">
-        <div className="container max-w-4xl space-y-8">
+        <div className="container px-4 sm:px-6 max-w-4xl space-y-8">
           <Link href="/veterinarians" className="inline-flex items-center gap-1.5 text-xs text-primary font-medium hover:underline">
             <ArrowRight className="h-4 w-4" />
             العودة لكل الأطباء البيطريين
           </Link>
 
           {/* Profile Card */}
-          <Card className="border-border shadow-xs bg-card p-6 md:p-8">
+          <div aria-hidden className="relative -mb-24 h-40 overflow-hidden rounded-[2rem] vb-hero shadow-xl">
+            <div className="absolute inset-0 opacity-25 [background-image:radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.4)_1px,transparent_0)] [background-size:16px_16px]" />
+            <div className="absolute -end-10 -top-16 h-48 w-48 rounded-full bg-lime-300/25 blur-3xl" />
+          </div>
+          <Card className="relative mx-3 border-border shadow-xl bg-card p-6 md:p-8">
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
               <div className="h-24 w-24 md:h-28 md:w-28 rounded-2xl bg-muted overflow-hidden shrink-0 border-2 border-primary/20">
                 {vet.profile?.avatar_url ? (
@@ -131,7 +135,7 @@ export default function VetDetailClient({ id: propId }: { id?: string }) {
                   <h1 className="text-2xl font-bold text-foreground">{vet.profile?.full_name}</h1>
                   <Badge variant="success" className="text-xs">
                     <ShieldCheck className="h-3.5 w-3.5 ml-1" />
-                    طبيب بيطري معتمد
+                    طبيب بيطري موثّق
                   </Badge>
                 </div>
                 <p className="text-sm text-muted-foreground">{vet.education}</p>

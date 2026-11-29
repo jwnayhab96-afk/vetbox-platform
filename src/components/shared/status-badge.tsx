@@ -14,7 +14,7 @@ export function StatusBadge({ status, type = "connection", className }: StatusBa
         return (
           <Badge variant="success" className={className}>
             <ShieldCheck className="w-3.5 h-3.5 ml-1 text-emerald-600" />
-            طبيب معتمد
+            طبيب موثّق
           </Badge>
         );
       case "pending":
@@ -42,7 +42,7 @@ export function StatusBadge({ status, type = "connection", className }: StatusBa
         return (
           <Badge variant="success" className={className}>
             <CheckCircle2 className="w-3.5 h-3.5 ml-1 text-emerald-600" />
-            مربوط ومعتمد
+            مربوط وموثّق
           </Badge>
         );
       case "pending":

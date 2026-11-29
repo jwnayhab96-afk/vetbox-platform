@@ -31,7 +31,7 @@ export default function ClinicDetailClient({ id: propId }: { id?: string }) {
     return (
       <div className="flex min-h-screen flex-col bg-background">
         <Navbar />
-        <div className="container py-20 text-center space-y-4">
+        <div className="container px-4 sm:px-6 py-20 text-center space-y-4">
           <h2 className="text-xl font-bold">العيادة غير موجودة</h2>
           <Link href="/clinics">
             <Button variant="outline">العودة لدليل العيادات</Button>
@@ -46,7 +46,7 @@ export default function ClinicDetailClient({ id: propId }: { id?: string }) {
       <Navbar />
 
       <main className="flex-1 py-10 md:py-16">
-        <div className="container max-w-5xl space-y-8">
+        <div className="container px-4 sm:px-6 max-w-5xl space-y-8">
           <Link href="/clinics" className="inline-flex items-center gap-1.5 text-xs text-primary font-medium hover:underline">
             <ArrowRight className="h-4 w-4" />
             العودة لكل العيادات والمستشفيات
@@ -78,7 +78,7 @@ export default function ClinicDetailClient({ id: propId }: { id?: string }) {
                     </h1>
                     <Badge variant="success" className="text-xs">
                       <ShieldCheck className="h-3.5 w-3.5 ml-1" />
-                      منشأة معتمدة
+                      عيادة مسجّلة
                     </Badge>
                   </div>
                   <p className="text-sm text-muted-foreground mt-1 flex items-center gap-1.5">

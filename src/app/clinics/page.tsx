@@ -94,10 +94,11 @@ export default function ClinicsDirectoryPage() {
         return { ...c, distanceKm };
       })
       .filter((c) => {
+        const q = search.trim().toLowerCase();
         const nameMatch =
-          c.name.toLowerCase().includes(search.toLowerCase()) ||
-          (c.name_ar && c.name_ar.includes(search)) ||
-          c.address.toLowerCase().includes(search.toLowerCase());
+          (c.name || "").toLowerCase().includes(q) ||
+          (c.name_ar || "").includes(search) ||
+          (c.address || "").toLowerCase().includes(q);
 
         const govMatch = govFilter === "all" || c.governorate === govFilter;
         const emrgMatch = !emergencyOnly || c.is_emergency_247;
@@ -121,19 +122,22 @@ export default function ClinicsDirectoryPage() {
       <Navbar />
 
       <main className="flex-1 py-10 md:py-16">
-        <div className="container space-y-8">
+        <div className="container px-4 sm:px-6 space-y-8">
           {/* Header */}
-          <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-4">
-            <div className="text-right space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold">
+          <div className="relative overflow-hidden rounded-[2rem] vb-hero p-6 text-white shadow-2xl shadow-emerald-950/30 sm:p-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-4">
+              <div aria-hidden className="pointer-events-none absolute inset-0 opacity-25 [background-image:radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.4)_1px,transparent_0)] [background-size:16px_16px]" />
+            <div className="relative text-right space-y-2 max-w-2xl">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 ring-1 ring-white/25 text-white text-xs font-bold">
                 <MapPin className="h-3.5 w-3.5" />
-                <span>دليل المستشفيات والعيادات البيطرية المعتمدة</span>
+                <span>دليل المستشفيات والعيادات البيطرية</span>
               </div>
-              <h1 className="text-3xl md:text-5xl font-black text-foreground font-display">
+              <h1 className="text-4xl sm:text-6xl font-black text-white font-display leading-[1.1]">
                 اكتشف أقرب عيادة بيطرية
               </h1>
-              <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                ابحث في أكثر من 350 مركزاً ومستشفى بيطرياً مجهزاً بأحدث وحدات الأشعة، العمليات، والتطعيمات في مصر، واعرف المسافة الدقيقة لموقعك.
+              <p className="text-sm md:text-base text-white/85 leading-relaxed">
+                {rawClinics.length > 0
+                  ? `ابحث في ${rawClinics.length} عيادة ومستشفى بيطري مسجّل في الدليل، واعرف المسافة من موقعك.`
+                  : "دليل العيادات والمستشفيات البيطرية في مصر — بنضيف العيادات واحدة واحدة بعد ما نتأكد من بياناتها."}
               </p>
             </div>
 
@@ -172,11 +176,11 @@ export default function ClinicsDirectoryPage() {
               />
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap sm:items-center">
               <select
                 value={govFilter}
                 onChange={(e) => setGovFilter(e.target.value)}
-                className="h-11 rounded-xl border border-input bg-card px-3 text-xs md:text-sm font-semibold focus:ring-2 focus:ring-primary focus:outline-none"
+                className="h-11 w-full rounded-xl border border-input bg-card px-3 text-xs font-semibold focus:ring-2 focus:ring-primary focus:outline-none sm:w-auto md:text-sm"
               >
                 <option value="all">كل المحافظات</option>
                 <option value="Cairo">القاهرة (التجمع، المعادي، نصر)</option>
@@ -184,7 +188,7 @@ export default function ClinicsDirectoryPage() {
                 <option value="Alexandria">الإسكندرية (برج العرب، مريوط)</option>
               </select>
 
-              <label className="flex items-center gap-2 text-xs font-bold text-foreground cursor-pointer bg-muted/50 px-3 py-2.5 rounded-xl border border-border hover:bg-muted transition-colors">
+              <label className="flex w-full items-center gap-2 text-xs font-bold text-foreground cursor-pointer bg-muted/50 px-3 py-2.5 rounded-xl border border-border hover:bg-muted transition-colors sm:w-auto">
                 <input
                   type="checkbox"
                   checked={emergencyOnly}
@@ -202,7 +206,7 @@ export default function ClinicsDirectoryPage() {
                 <Button
                   onClick={handleGetLocation}
                   disabled={isLocating}
-                  className="h-11 rounded-xl px-4 font-bold text-xs bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs flex items-center gap-2 shrink-0 transition-transform active:scale-95"
+                  className="h-11 w-full rounded-xl px-4 font-bold text-xs bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs flex items-center justify-center gap-2 transition-transform active:scale-95 sm:w-auto sm:shrink-0"
                 >
                   {isLocating ? (
                     <>
@@ -293,9 +297,22 @@ export default function ClinicsDirectoryPage() {
           )}
 
           {/* Clinics Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {displayedClinics.length === 0 ? (
-              <div className="col-span-3 p-12 text-center rounded-3xl border border-dashed border-border bg-card/60">
+          <div className="vb-stagger grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {rawClinics.length === 0 ? (
+              <div className="col-span-full p-10 md:p-12 text-center rounded-3xl border border-dashed border-border bg-card/60 space-y-3">
+                <Building className="h-12 w-12 text-muted-foreground/40 mx-auto mb-1" />
+                <h3 className="font-bold text-lg text-foreground">الدليل لسه بيتجهز</h3>
+                <p className="text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed">
+                  بنضيف العيادات والمستشفيات البيطرية واحدة واحدة بعد ما نتأكد من بياناتها. لو محتاج عيادة دلوقتي، كلّمنا ونساعدك تلاقي أقرب واحدة ليك.
+                </p>
+                <Link href="/support">
+                  <Button variant="outline" className="rounded-xl font-bold border-primary/30 text-primary">
+                    كلّمنا وساعدناك
+                  </Button>
+                </Link>
+              </div>
+            ) : displayedClinics.length === 0 ? (
+              <div className="col-span-full p-12 text-center rounded-3xl border border-dashed border-border bg-card/60">
                 <Building className="h-12 w-12 text-muted-foreground/40 mx-auto mb-3" />
                 <h3 className="font-bold text-lg text-foreground">لا توجد عيادات مطابقة للبحث</h3>
                 <p className="text-xs text-muted-foreground mt-1">جرب تغيير الفلتر أو كتابة كلمة بحث أخرى.</p>
@@ -309,7 +326,7 @@ export default function ClinicsDirectoryPage() {
                       <img
                         src={clinic.cover_image_url || ""}
                         alt={clinic.name_ar || clinic.name}
-                        className="h-full w-full object-cover"
+                        loading="lazy" decoding="async" className="h-full w-full object-cover"
                       />
                       {clinic.is_emergency_247 && (
                         <span className="absolute top-3 right-3 bg-rose-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-md flex items-center gap-1.5">
@@ -353,7 +370,7 @@ export default function ClinicsDirectoryPage() {
                       )}
 
                       <div className="flex flex-wrap gap-1.5 pt-1">
-                        {clinic.services.slice(0, 4).map((srv: string, idx: number) => (
+                        {(Array.isArray(clinic.services) ? clinic.services : []).slice(0, 4).map((srv: string, idx: number) => (
                           <span key={idx} className="text-[11px] bg-muted px-2.5 py-0.5 rounded-lg text-muted-foreground font-medium">
                             {srv}
                           </span>

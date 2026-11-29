@@ -27,6 +27,10 @@ import {
 } from "lucide-react";
 import { compressPetImage } from "@/lib/image/compress-image";
 
+// بنحفظ بيانات الفورم لو المستخدم اتحول لتسجيل الدخول في النص.
+const ADD_PET_DRAFT_KEY = "vetbox:add-pet-draft";
+const ADD_PET_PATH = "/owner/pets/new";
+
 export default function AddPetPage() {
   const router = useRouter();
 
@@ -57,11 +61,70 @@ export default function AddPetPage() {
 
   // Species conditional attribute
   const [customAttribute, setCustomAttribute] = useState("");
+  const [draftRestored, setDraftRestored] = useState(false);
+
+  const saveDraft = () => {
+    try {
+      window.sessionStorage.setItem(
+        ADD_PET_DRAFT_KEY,
+        JSON.stringify({
+          name, species, breed, gender, isAgeEstimated, birthDate, estimatedMonths,
+          weightKg, color, microchipNumber, identifyingMarks, isSpayedNeutered,
+          customAttribute, step,
+        })
+      );
+    } catch {
+      // sessionStorage ممكن يكون مقفول في المتصفح — مش مشكلة، بنكمل عادي.
+    }
+  };
+
+  const clearDraft = () => {
+    try {
+      window.sessionStorage.removeItem(ADD_PET_DRAFT_KEY);
+    } catch {
+      // تجاهل
+    }
+  };
+
+  const restoreDraft = () => {
+    try {
+      const raw = window.sessionStorage.getItem(ADD_PET_DRAFT_KEY);
+      if (!raw) return false;
+      const draft = JSON.parse(raw) as Record<string, any>;
+      if (typeof draft.name === "string") setName(draft.name);
+      if (typeof draft.species === "string") {
+        const speciesOptions = ["dog", "cat", "rabbit", "bird", "horse", "cattle", "sheep", "goat", "exotic"] as const;
+        if ((speciesOptions as readonly string[]).includes(draft.species)) {
+          setSpecies(draft.species as (typeof speciesOptions)[number]);
+        }
+      }
+      if (typeof draft.breed === "string") setBreed(draft.breed);
+      if (draft.gender === "male" || draft.gender === "female" || draft.gender === "unknown") setGender(draft.gender);
+      if (typeof draft.isAgeEstimated === "boolean") setIsAgeEstimated(draft.isAgeEstimated);
+      if (typeof draft.birthDate === "string") setBirthDate(draft.birthDate);
+      if (draft.estimatedMonths === "" || typeof draft.estimatedMonths === "number") setEstimatedMonths(draft.estimatedMonths);
+      if (draft.weightKg === "" || typeof draft.weightKg === "number") setWeightKg(draft.weightKg);
+      if (typeof draft.color === "string") setColor(draft.color);
+      if (typeof draft.microchipNumber === "string") setMicrochipNumber(draft.microchipNumber);
+      if (typeof draft.identifyingMarks === "string") setIdentifyingMarks(draft.identifyingMarks);
+      if (typeof draft.isSpayedNeutered === "boolean") setIsSpayedNeutered(draft.isSpayedNeutered);
+      if (typeof draft.customAttribute === "string") setCustomAttribute(draft.customAttribute);
+      if (typeof draft.step === "number") setStep(Math.min(Math.max(draft.step, 1), 4));
+      return true;
+    } catch {
+      return false;
+    }
+  };
 
   useEffect(() => {
+    if (restoreDraft()) setDraftRestored(true);
     createClient().auth.getUser().then(({ data: { user } }) => {
-      if (!user) router.replace("/auth/login");
+      if (!user) {
+        // الدرافت محفوظ بالفعل في sessionStorage، فبنروح نسجل دخول ونرجع تاني.
+        router.replace(`/auth/login?next=${encodeURIComponent(ADD_PET_PATH)}`);
+      }
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router]);
 
   useEffect(() => () => {
@@ -117,8 +180,9 @@ export default function AddPetPage() {
     const supabase = createClient();
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) {
+      saveDraft();
       setLoading(false);
-      router.replace("/auth/login");
+      router.replace(`/auth/login?next=${encodeURIComponent(ADD_PET_PATH)}`);
       return;
     }
     const ownerId = user.id;
@@ -180,9 +244,12 @@ export default function AddPetPage() {
         uploadedPhotoUrl = uploadResult.url;
         uploadedObjectKey = uploadResult.key;
       } catch (uploadError) {
-        await supabase.from("pets").delete().eq("id", newPetId).eq("owner_id", ownerId);
+        // الملف اتحفظ بالفعل، فمش بنمسحه عشان صورة. المستخدم يكمّلها بعدين.
         setLoading(false);
-        window.alert(uploadError instanceof Error ? uploadError.message : "تعذر رفع الصورة.");
+        window.alert(
+          `${uploadError instanceof Error ? uploadError.message : "تعذر رفع الصورة."}\nالملف اتحفظ من غير صورة، وتقدر تضيفها بعدين من صفحة الحيوان.`
+        );
+        router.push(`/owner/pets/detail?id=${encodeURIComponent(newPetId)}`);
         return;
       }
 
@@ -191,18 +258,20 @@ export default function AddPetPage() {
         .eq("id", newPetId)
         .eq("owner_id", ownerId);
       if (photoUpdateError) {
+        // نحاول نشيل الصورة المرفوعة، بس منمسحش ملف الحيوان نفسه.
         await fetch("/api/pet-photo", {
           method: "DELETE",
           headers: { Authorization: `Bearer ${session.access_token}`, "Content-Type": "application/json" },
           body: JSON.stringify({ petId: newPetId, key: uploadedObjectKey }),
         }).catch(() => undefined);
-        await supabase.from("pets").delete().eq("id", newPetId).eq("owner_id", ownerId);
         setLoading(false);
-        window.alert(`تم رفع الصورة لكن تعذر ربطها بملف الحيوان: ${photoUpdateError.message}`);
+        window.alert(`الملف اتحفظ، لكن تعذر ربط الصورة بيه: ${photoUpdateError.message}`);
+        router.push(`/owner/pets/detail?id=${encodeURIComponent(newPetId)}`);
         return;
       }
     }
 
+    clearDraft();
     triggerConfetti();
 
     setLoading(false);
@@ -255,6 +324,22 @@ export default function AddPetPage() {
             </div>
           </div>
         </div>
+
+        {draftRestored && (
+          <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-xs font-semibold text-emerald-800 flex items-start justify-between gap-3">
+            <span>رجّعنا البيانات اللي كتبتها قبل تسجيل الدخول. راجعها وكمّل.</span>
+            <button
+              type="button"
+              onClick={() => {
+                clearDraft();
+                setDraftRestored(false);
+              }}
+              className="shrink-0 text-emerald-700 underline"
+            >
+              ابدأ من جديد
+            </button>
+          </div>
+        )}
 
         <Card className="border-border/70 shadow-lg rounded-[2rem] overflow-hidden p-0 gap-0">
           <form onSubmit={handleSubmit}>

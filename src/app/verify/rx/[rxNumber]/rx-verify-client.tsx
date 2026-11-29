@@ -92,7 +92,7 @@ export default function RxPublicVerificationClient({ rxNumber: propRxNumber }: {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-lg sm:text-xl font-black text-slate-900 font-display">
-                  روشتة بيطرية معتمدة رسمياً
+                  روشتة بيطرية إلكترونية
                 </h1>
                 <Badge variant="success" className="text-[10px] gap-1 font-bold">
                   <CheckCircle2 className="h-3 w-3" />
@@ -274,7 +274,7 @@ export default function RxPublicVerificationClient({ rxNumber: propRxNumber }: {
               </div>
               <div className="space-y-1 text-right text-xs">
                 <span className="font-bold text-emerald-800 block">
-                  وثيقة رقمية معتمدة من VETBOX
+                  وثيقة رقمية صادرة من VETBOX
                 </span>
                 <p className="text-[10px] text-slate-500 max-w-[220px] leading-tight">
                   تم التحقق من تطابق بيانات هذه الروشتة مع سجل الطبيب المرخص بقاعدة البيانات المركزية.

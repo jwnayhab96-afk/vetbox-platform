@@ -45,7 +45,7 @@ export default function SupportPage() {
     setTickets(data || []);
   };
 
-  return <div className="min-h-screen bg-background"><Navbar /><main className="container max-w-3xl space-y-6 py-10">
+  return <div className="min-h-screen bg-background"><Navbar /><main className="container px-4 sm:px-6 max-w-3xl space-y-6 py-10">
     <header className="text-right"><h1 className="text-3xl font-black">الدعم ومتابعة المشكلة</h1><p className="mt-2 text-sm text-muted-foreground">اكتب ما حدث والخطوة التي كنت تنفذها، وسيصل الطلب إلى فريق الإدارة.</p></header>
     <Card><CardContent className="p-5"><form onSubmit={submit} className="space-y-4 text-right">
       <div><Label htmlFor="support-category">نوع المشكلة</Label><select id="support-category" value={category} onChange={(e) => setCategory(e.target.value)} className="mt-1 h-11 w-full rounded-lg border border-input bg-background px-3">{categories.map(([key, label]) => <option value={key} key={key}>{label}</option>)}</select></div>

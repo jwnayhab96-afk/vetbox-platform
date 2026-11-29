@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { EmergencySosModal } from "@/components/shared/emergency-sos-modal";
 import { Footer } from "@/components/shared/footer";
+import { PageEnter } from "@/components/shared/page-enter";
+import { MobileTabBar } from "@/components/shared/mobile-tab-bar";
 
 export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
@@ -15,7 +17,7 @@ export const metadata: Metadata = {
     default: "فيت بوكس (VetBox) | منظومة الرعاية البيطرية المتكاملة",
   },
   description:
-    "ملف طبي رقمي موثق لكل حيوان، متابعة دورية للتطعيمات والجرعات، وتواصل مباشر مع أفضل الأطباء والعيادات البيطرية في مصر.",
+    "ملف طبي رقمي لكل حيوان، متابعة دورية للتطعيمات والجرعات، وتواصل مباشر مع طبيبك البيطري في مصر.",
   keywords: [
     "بيطري",
     "طبيب بيطري",
@@ -63,9 +65,10 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen font-sans bg-background text-foreground antialiased selection:bg-primary/10 selection:text-primary">
-        {children}
+        <PageEnter>{children}</PageEnter>
         <Footer />
         <EmergencySosModal />
+        <MobileTabBar />
       </body>
     </html>
   );

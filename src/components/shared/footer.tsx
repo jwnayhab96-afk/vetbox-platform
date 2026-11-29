@@ -25,7 +25,7 @@ export function Footer() {
           <div className="md:col-span-3 lg:col-span-2 space-y-4">
             <Logo size="lg" subtitle="" />
             <p className="text-sm text-muted-foreground leading-relaxed max-w-sm">
-              المنظومة الرقمية الشاملة لربط مربي الحيوانات الأليفة والمواشي بالأطباء والعيادات البيطرية المعتمدة في مصر، وحفظ بطاقة الهوية الطبية والملف الصحي طوال حياة الحيوان.
+              منصة رقمية لربط مربي الحيوانات الأليفة والمواشي بالأطباء والعيادات البيطرية في مصر، وحفظ بطاقة الهوية الطبية والملف الصحي طوال حياة الحيوان.
             </p>
             <div className="pt-2 flex flex-col gap-2.5 text-xs sm:text-sm text-muted-foreground">
               <div className="flex items-center gap-3 min-h-12 rounded-2xl border border-border/60 bg-card px-3 py-1.5 shadow-sm">
@@ -121,7 +121,7 @@ export function Footer() {
               <li>
                 <Link href="/veterinarians" className="group flex min-h-10 items-center gap-2.5 rounded-xl px-2 -mx-2 hover:bg-primary/5 hover:text-primary transition-all">
                   <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary/30 transition-colors group-hover:bg-primary" />
-                  <span>الأطباء البيطريين المعتمدين</span>
+                  <span>الأطباء البيطريين</span>
                 </Link>
               </li>
               <li>
@@ -224,7 +224,7 @@ export function Footer() {
               </blockquote>
 
               <p className="text-xs text-emerald-200/60 leading-relaxed font-sans">
-                المنظومة الرقمية الوطنية لإدارة السجلات الطبية البيطرية، التطعيمات، والروشتات المعتمدة على مستوى الجمهورية.
+                منصة رقمية لإدارة السجلات الطبية البيطرية والتطعيمات والروشتات.
               </p>
             </div>
 
@@ -304,7 +304,7 @@ export function Footer() {
               شروط الاستخدام
             </Link>
             <span className="text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 rounded-full border border-emerald-200/50 dark:border-emerald-800/40 font-medium text-[11px]">
-              بيانات بيطرية مشفرة ومعتمدة
+              بيانات بيطرية محمية
             </span>
           </div>
         </div>

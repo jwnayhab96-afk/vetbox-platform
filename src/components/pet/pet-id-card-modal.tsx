@@ -106,7 +106,7 @@ export function PetIdCardModal({
       ctx.fillStyle = "#ffffff";
       ctx.textAlign = "right";
       ctx.font = "bold 24px 'IBM Plex Sans Arabic', sans-serif";
-      ctx.fillText("بطاقة الهوية الطبية المعتمدة", 950, 65);
+      ctx.fillText("بطاقة الهوية الطبية", 950, 65);
       ctx.fillStyle = "#34d399";
       ctx.font = "bold 15px 'IBM Plex Sans Arabic', sans-serif";
       ctx.fillText(`كود الهوية: PASS-${pet.id.substring(0, 8).toUpperCase()}`, 950, 92);
@@ -232,7 +232,7 @@ export function PetIdCardModal({
       ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
       ctx.textAlign = "center";
       ctx.font = "bold 14px 'IBM Plex Sans Arabic', sans-serif";
-      ctx.fillText("منظومة فيت بوكس للرعاية البيطرية المعتمدة • جمهورية مصر العربية • VETBOX.EG", 500, 590);
+      ctx.fillText("فيت بوكس للرعاية البيطرية • جمهورية مصر العربية • VETBOX.EG", 500, 590);
 
       // Trigger download
       const dataUrl = canvas.toDataURL("image/png");
@@ -270,7 +270,7 @@ export function PetIdCardModal({
             </div>
           </div>
           <DialogDescription className="text-xs text-muted-foreground mt-1">
-            بطاقة تعريف رسمية خاصة بحيوانك تتضمن بياناته وصورته ورقم هاتف المربي مع رمز QR للوصول الفوري للملف الطبي وسجل الطوارئ.
+            بطاقة تعريف خاصة بحيوانك تتضمن بياناته وصورته ورقم هاتف المربي مع رمز QR للوصول الفوري للملف الطبي وسجل الطوارئ.
           </DialogDescription>
         </DialogHeader>
 
@@ -387,7 +387,7 @@ export function PetIdCardModal({
             {/* Card Security Footer */}
             <div className="text-center text-[10px] text-emerald-200/80 font-medium flex items-center justify-center gap-1.5 relative z-10">
               <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
-              <span>معتمد من منصة فيت بوكس • VETBOX VERIFIED HEALTH IDENTITY</span>
+              <span>صادرة من منصة فيت بوكس • VETBOX HEALTH IDENTITY</span>
             </div>
           </div>
         </div>

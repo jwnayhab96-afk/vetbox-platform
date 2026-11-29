@@ -7,7 +7,7 @@ export default function TermsPage() {
     <div className="flex min-h-screen flex-col bg-muted/20">
       <Navbar />
       <main className="flex-1 py-8 md:py-16">
-        <div className="container max-w-3xl space-y-5 md:space-y-6 text-right">
+        <div className="container px-4 sm:px-6 max-w-3xl space-y-5 md:space-y-6 text-right">
           {/* Hero */}
           <div className="relative overflow-hidden rounded-[2rem] bg-primary p-6 text-white shadow-lg sm:p-9">
             <div className="pointer-events-none absolute -start-16 -top-20 h-56 w-56 rounded-full bg-white/10" />

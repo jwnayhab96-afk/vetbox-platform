@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { Suspense, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -11,8 +11,11 @@ import { Logo } from "@/components/shared/logo";
 import { User, Stethoscope, Mail, Phone, Lock, Award, AlertCircle } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
-export default function RegisterPage() {
+function RegisterForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const nextParam = searchParams.get("next");
+  const safeNext = nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : null;
   const [role, setRole] = useState<"owner" | "veterinarian">("owner");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -74,9 +77,9 @@ export default function RegisterPage() {
           return;
         }
         if (role === "veterinarian") {
-          router.push("/veterinarian/verification");
+          router.push(safeNext || "/veterinarian/verification");
         } else {
-          router.push("/owner/dashboard");
+          router.push(safeNext || "/owner/dashboard");
         }
       }
     } catch (err: unknown) {
@@ -91,10 +94,11 @@ export default function RegisterPage() {
     <div className="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-gradient-to-b from-primary/10 via-background to-background">
       <div className="w-full max-w-lg space-y-6">
         {/* Brand */}
-        <div className="text-center space-y-3 flex flex-col items-center">
-          <Logo size="lg" subtitle="" />
-          <h2 className="text-2xl sm:text-3xl font-black text-foreground leading-snug">إنشاء حساب جديد في فيت بوكس</h2>
-          <p className="text-xs sm:text-sm text-muted-foreground">اختر نوع حسابك للبدء في الرعاية الطبية المنظمة</p>
+        <div className="relative flex flex-col items-center space-y-3 overflow-hidden rounded-[2rem] vb-hero p-6 text-center text-white shadow-2xl shadow-emerald-950/30">
+          <div aria-hidden className="pointer-events-none absolute inset-0 opacity-25 [background-image:radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.4)_1px,transparent_0)] [background-size:16px_16px]" />
+          <div className="relative rounded-2xl bg-white p-2.5 shadow-xl"><Logo size="lg" subtitle="" /></div>
+          <h2 className="relative text-3xl sm:text-4xl font-black text-white leading-tight">إنشاء حساب جديد في فيت بوكس</h2>
+          <p className="relative text-xs sm:text-sm text-white/85">اختر نوع حسابك للبدء في الرعاية الطبية المنظمة</p>
         </div>
 
         <Card className="border-border/70 shadow-xl rounded-[2rem] overflow-hidden p-0 gap-0">
@@ -275,5 +279,13 @@ export default function RegisterPage() {
         </Card>
       </div>
     </div>
+  );
+}
+
+export default function RegisterPage() {
+  return (
+    <Suspense fallback={null}>
+      <RegisterForm />
+    </Suspense>
   );
 }

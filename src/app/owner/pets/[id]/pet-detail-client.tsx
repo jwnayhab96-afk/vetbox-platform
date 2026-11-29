@@ -77,7 +77,11 @@ export default function PetDetailClient({ id: propId }: { id?: string }) {
       ]);
       if (!active) return;
       if (profileResult.data) setCurrentProfile(profileResult.data);
-      if (petResult.data) setPet(petResult.data);
+      if (petResult.data) {
+        setPet(petResult.data);
+        setShareEnabled(Boolean(petResult.data.public_share_enabled));
+        setEmergencyPhone(petResult.data.public_emergency_phone || "");
+      }
       setVisits(visitsResult.data || []); setVaccinations(vaccinationsResult.data || []);
       setPlans(plansResult.data || []); setMedications(medsResult.data || []);
       setPrescriptions(rxResult.data || []); setLinks(linksResult.data || []); setAllVets(vetsResult.data || []);
@@ -98,8 +102,47 @@ export default function PetDetailClient({ id: propId }: { id?: string }) {
   const [linkSaving, setLinkSaving] = useState(false);
 
   const [showIdCardModal, setShowIdCardModal] = useState(false);
+
+  // مشاركة بيانات الطوارئ وملخص التطعيمات في صفحة الـQR العامة
+  const [shareEnabled, setShareEnabled] = useState(false);
+  const [emergencyPhone, setEmergencyPhone] = useState("");
+  const [shareSaving, setShareSaving] = useState(false);
   const [selectedPrescription, setSelectedPrescription] = useState<Prescription | null>(null);
   const [showRxModal, setShowRxModal] = useState(false);
+
+  const handleToggleShare = async (next: boolean) => {
+    if (!pet) return;
+    setShareSaving(true);
+    setShareEnabled(next);
+    const payload: Record<string, unknown> = { public_share_enabled: next };
+    if (next && !emergencyPhone && currentProfile?.phone) {
+      payload.public_emergency_phone = currentProfile.phone;
+      setEmergencyPhone(currentProfile.phone);
+    }
+    const { error } = await createClient().from("pets").update(payload).eq("id", pet.id);
+    setShareSaving(false);
+    if (error) {
+      setShareEnabled(!next);
+      console.error("Unable to save pet sharing setting", error);
+      window.alert("تعذر حفظ الإعداد. لو المشكلة مستمرة، التحديث ده محتاج يتفعّل في الداتابيز الأول.");
+      return;
+    }
+    setPet((prev: any) => (prev ? { ...prev, ...payload } : prev));
+  };
+
+  const handleSaveEmergencyPhone = async () => {
+    if (!pet) return;
+    setShareSaving(true);
+    const value = emergencyPhone.trim() || null;
+    const { error } = await createClient().from("pets").update({ public_emergency_phone: value }).eq("id", pet.id);
+    setShareSaving(false);
+    if (error) {
+      console.error("Unable to save emergency phone", error);
+      window.alert("تعذر حفظ الرقم.");
+      return;
+    }
+    setPet((prev: any) => (prev ? { ...prev, public_emergency_phone: value } : prev));
+  };
 
   const handleOpenPrescription = (rx: Prescription) => {
     setSelectedPrescription(rx);
@@ -166,7 +209,7 @@ export default function PetDetailClient({ id: propId }: { id?: string }) {
     <div className="flex-1 flex flex-col min-h-screen">
       <Header
         title={`الملف الطبي: ${pet.name}`}
-        subtitle={`بطاقة الهوية الطبية المعتمدة • كود: ${pet.id.substring(0, 8).toUpperCase()}`}
+        subtitle={`بطاقة الهوية الطبية • كود: ${pet.id.substring(0, 8).toUpperCase()}`}
         role="owner"
       />
 
@@ -192,7 +235,7 @@ export default function PetDetailClient({ id: propId }: { id?: string }) {
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/20 ring-1 ring-white/30 backdrop-blur-sm">
                   <Award className="h-4 w-4" />
                 </span>
-                <span className="leading-snug">بطاقة الهوية الطبية البيطرية الرسمية — جمهورية مصر العربية</span>
+                <span className="leading-snug">بطاقة الهوية الطبية البيطرية — جمهورية مصر العربية</span>
               </div>
               <span
                 dir="ltr"
@@ -435,6 +478,52 @@ export default function PetDetailClient({ id: propId }: { id?: string }) {
             </form>
           </Card>
         )}
+
+        {/* QR PAGE SHARING CONSENT */}
+        <Card className="border-border/70 rounded-3xl p-5 sm:p-6 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div className="space-y-1">
+              <h3 className="font-bold text-base text-foreground flex items-center gap-2">
+                <QrCode className="h-4 w-4 text-primary" />
+                مشاركة بيانات الطوارئ في صفحة الـQR
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed max-w-xl">
+                لما تفعّلها، اللي يفتح رابط الـQR بتاع {pet.name} هيشوف ملخص التطعيمات ورقم للطوارئ.
+                السجل الطبي الكامل والكشوفات بيفضلوا مخفيين.
+              </p>
+            </div>
+            <label className="flex items-center gap-2 shrink-0 cursor-pointer self-start">
+              <input
+                type="checkbox"
+                className="h-4 w-4 rounded accent-primary"
+                checked={shareEnabled}
+                disabled={shareSaving}
+                onChange={(e) => handleToggleShare(e.target.checked)}
+              />
+              <span className="text-xs font-bold">{shareEnabled ? "مفعّلة" : "مقفولة"}</span>
+            </label>
+          </div>
+          {shareEnabled && (
+            <div className="space-y-2 pt-2 border-t border-border/60">
+              <Label htmlFor="emergencyPhone">رقم الطوارئ اللي هيظهر (اختياري)</Label>
+              <div className="flex flex-col sm:flex-row gap-2">
+                <Input
+                  id="emergencyPhone"
+                  value={emergencyPhone}
+                  onChange={(e) => setEmergencyPhone(e.target.value)}
+                  placeholder={currentProfile?.phone || "01xxxxxxxxx"}
+                  className="sm:max-w-xs"
+                />
+                <Button type="button" size="sm" onClick={handleSaveEmergencyPhone} isLoading={shareSaving}>
+                  حفظ الرقم
+                </Button>
+              </div>
+              <p className="text-[11px] text-muted-foreground">
+                لو سيبته فاضي، هنستخدم رقمك المسجّل في الحساب{currentProfile?.phone ? ` (${currentProfile.phone})` : ""}.
+              </p>
+            </div>
+          )}
+        </Card>
 
         {/* BIOMETRICS & WELLNESS COCKPIT */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
