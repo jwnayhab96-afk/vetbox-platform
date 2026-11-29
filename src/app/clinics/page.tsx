@@ -124,7 +124,7 @@ export default function ClinicsDirectoryPage() {
       <main className="flex-1 py-10 md:py-16">
         <div className="container px-4 sm:px-6 space-y-8">
           {/* Header */}
-          <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-emerald-500 via-emerald-700 to-emerald-950 p-6 text-white shadow-2xl shadow-emerald-950/30 sm:p-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-4">
+          <div className="relative overflow-hidden rounded-[2rem] vb-hero p-6 text-white shadow-2xl shadow-emerald-950/30 sm:p-10 flex flex-col md:flex-row items-start md:items-end justify-between gap-4">
               <div aria-hidden className="pointer-events-none absolute inset-0 opacity-25 [background-image:radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.4)_1px,transparent_0)] [background-size:16px_16px]" />
             <div className="relative text-right space-y-2 max-w-2xl">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 ring-1 ring-white/25 text-white text-xs font-bold">

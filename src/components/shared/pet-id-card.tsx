@@ -19,7 +19,7 @@ type Props = {
 /** بطاقة هوية الحيوان: تدرج غامق، QR حقيقي، علامة مائية، وشريط لامع. */
 export function PetIdCard({ name, subtitle, idLabel, qrValue, photoUrl, chip, badge = "هوية موثقة", sample, className = "" }: Props) {
   return (
-    <div className={`group relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-emerald-500 via-emerald-700 to-emerald-950 p-5 text-white shadow-2xl shadow-emerald-950/40 ring-1 ring-white/20 ${className}`} dir="rtl">
+    <div className={`group relative overflow-hidden rounded-[2rem] vb-hero p-5 text-white shadow-2xl shadow-emerald-950/20 ring-1 ring-white/20 ${className}`} dir="rtl">
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-30 [background-image:radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.35)_1px,transparent_0)] [background-size:16px_16px]" />
       <PawPrint aria-hidden className="pointer-events-none absolute -bottom-10 -start-8 h-56 w-56 -rotate-12 text-white/10" />
       <div aria-hidden className="pointer-events-none absolute -end-10 -top-16 h-48 w-48 rounded-full bg-lime-300/25 blur-3xl" />

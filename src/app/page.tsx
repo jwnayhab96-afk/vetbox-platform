@@ -102,7 +102,7 @@ export default function HomePage() {
         {/* ───────────── HERO: immersive brand panel ───────────── */}
         <section className="relative bg-background pt-3 pb-14 md:pt-5 md:pb-24">
           <div className="container">
-            <div className="relative overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem] md:rounded-[2.75rem] bg-gradient-to-br from-primary via-emerald-600 to-emerald-950 text-white shadow-2xl shadow-primary/30 px-4 py-7 sm:px-9 md:px-14 md:py-16 lg:py-20">
+            <div className="relative overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem] md:rounded-[2.75rem] vb-hero text-white shadow-2xl shadow-primary/30 px-4 py-7 sm:px-9 md:px-14 md:py-16 lg:py-20">
               {/* Layered decoration */}
               <div
                 aria-hidden
@@ -312,7 +312,7 @@ export default function HomePage() {
         </section>
 
         {/* ───────────── شريط متحرك ───────────── */}
-        <div aria-hidden className="relative overflow-hidden bg-emerald-950 py-4 text-white">
+        <div aria-hidden className="relative overflow-hidden bg-primary/10 py-4 text-emerald-900 dark:bg-emerald-950 dark:text-white">
           <div className="vb-marquee flex w-max gap-10 whitespace-nowrap font-display text-xl font-black sm:text-3xl">
             {Array.from({ length: 2 }).map((_, k) => (
               <div key={k} className="flex gap-10">

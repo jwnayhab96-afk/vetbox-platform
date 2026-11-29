@@ -51,7 +51,7 @@ export default function ArticleDetailClient({ slug: propSlug }: { slug?: string 
 
           {/* Article Header */}
           <article className="space-y-6 text-right">
-            <div className="relative space-y-3 overflow-hidden rounded-[2rem] bg-gradient-to-br from-emerald-500 via-emerald-700 to-emerald-950 p-6 text-white shadow-2xl shadow-emerald-950/30 sm:p-10">
+            <div className="relative space-y-3 overflow-hidden rounded-[2rem] vb-hero p-6 text-white shadow-2xl shadow-emerald-950/30 sm:p-10">
               <div aria-hidden className="pointer-events-none absolute inset-0 opacity-25 [background-image:radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.4)_1px,transparent_0)] [background-size:16px_16px]" />
               <div className="relative flex items-center gap-2">
                 <Badge variant="outline" className="border-white/40 bg-white/15 text-xs text-white">

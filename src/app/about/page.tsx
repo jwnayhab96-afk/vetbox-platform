@@ -22,7 +22,7 @@ export default function AboutPage() {
 
         <div className="container px-4 sm:px-6 max-w-4xl space-y-10 md:space-y-16 text-right">
           {/* HERO */}
-          <div className="relative mx-auto flex max-w-2xl flex-col items-center space-y-5 overflow-hidden rounded-[2rem] bg-gradient-to-br from-emerald-500 via-emerald-700 to-emerald-950 p-6 text-center text-white shadow-2xl shadow-emerald-950/30 sm:p-10 animate-in fade-in slide-in-from-bottom-3 duration-500 motion-reduce:animate-none">
+          <div className="relative mx-auto flex max-w-2xl flex-col items-center space-y-5 overflow-hidden rounded-[2rem] vb-hero p-6 text-center text-white shadow-2xl shadow-emerald-950/30 sm:p-10 animate-in fade-in slide-in-from-bottom-3 duration-500 motion-reduce:animate-none">
             <div aria-hidden className="pointer-events-none absolute inset-0 opacity-25 [background-image:radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.4)_1px,transparent_0)] [background-size:16px_16px]" />
             <div className="rounded-3xl bg-card/70 p-4 shadow-xl shadow-primary/10 ring-1 ring-primary/20 backdrop-blur-sm">
               <Logo size="lg" subtitle="" />

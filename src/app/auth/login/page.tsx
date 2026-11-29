@@ -119,7 +119,7 @@ function LoginForm() {
 
         <div className="relative w-full max-w-md space-y-7">
           {/* Brand (mobile / tablet) */}
-          <div className="relative flex flex-col items-center space-y-3 overflow-hidden rounded-[2rem] bg-gradient-to-br from-emerald-500 via-emerald-700 to-emerald-950 p-6 text-center text-white shadow-2xl shadow-emerald-950/30 lg:hidden">
+          <div className="relative flex flex-col items-center space-y-3 overflow-hidden rounded-[2rem] vb-hero p-6 text-center text-white shadow-2xl shadow-emerald-950/30 lg:hidden">
             <div aria-hidden className="pointer-events-none absolute inset-0 opacity-25 [background-image:radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.4)_1px,transparent_0)] [background-size:16px_16px]" />
             <div className="relative rounded-2xl bg-white p-2.5 shadow-xl"><Logo size="lg" subtitle="" /></div>
             <h2 className="relative text-3xl sm:text-4xl font-black text-white font-display">تسجيل الدخول إلى حسابك</h2>

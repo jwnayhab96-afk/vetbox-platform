@@ -133,7 +133,7 @@ export default function OwnerDashboardPage() {
         ]} />
 
         {/* كارت "النهارده": أهم حاجة في مكان واحد بدل تكرار الملخص والتنبيه */}
-        <section aria-label="النهارده" className={`relative overflow-hidden rounded-[2rem] p-6 text-right text-white shadow-2xl ${overdueReminders.length ? "bg-gradient-to-br from-rose-500 via-rose-700 to-rose-950 shadow-rose-900/30" : "bg-gradient-to-br from-emerald-500 via-emerald-700 to-emerald-950 shadow-emerald-900/30"}`}>
+        <section aria-label="النهارده" className={`relative overflow-hidden rounded-[2rem] p-6 text-right text-white shadow-2xl ${overdueReminders.length ? "vb-hero vb-hero-rose shadow-rose-900/30" : "vb-hero shadow-emerald-900/30"}`}>
           <div aria-hidden className="pointer-events-none absolute inset-0 opacity-25 [background-image:radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.4)_1px,transparent_0)] [background-size:16px_16px]" />
           <PawPrint aria-hidden className="pointer-events-none absolute -bottom-10 -start-8 h-52 w-52 -rotate-12 text-white/10" />
           <div aria-hidden className="pointer-events-none absolute -end-10 -top-16 h-48 w-48 rounded-full bg-white/20 blur-3xl" />
