@@ -131,37 +131,35 @@ export default function OwnerDashboardPage() {
           { label: "تابع المواعيد الطبية", href: "/owner/reminders", done: reminders.length > 0 },
         ]} />
 
-        <section className="grid gap-3 sm:grid-cols-3" aria-label="ملخص الرعاية">
-          <div className="rounded-2xl border border-border bg-card p-4 text-right">
+        <section className="grid grid-cols-2 gap-3 sm:grid-cols-3" aria-label="ملخص الرعاية">
+          <div className="rounded-2xl border border-border bg-card p-3.5 sm:p-4 text-right">
             <p className="text-xs text-muted-foreground">أقرب موعد أو جرعة</p>
             {nextReminder ? <><p className="mt-1 font-bold">{nextReminder.title}</p><p className="mt-1 text-xs text-primary">{formatArabicDate(nextReminder.due_date)}</p></> : <Link href="/owner/reminders" className="mt-1 block text-sm font-semibold text-primary">لا يوجد موعد قادم — أضف تذكيرًا</Link>}
           </div>
-          <div className="rounded-2xl border border-border bg-card p-4 text-right">
+          <div className="rounded-2xl border border-border bg-card p-3.5 sm:p-4 text-right">
             <p className="text-xs text-muted-foreground">آخر زيارة بيطرية</p>
             {lastVetVisit ? <><p className="mt-1 font-bold">{pets.find((pet) => pet.id === lastVetVisit.pet_id)?.name || "حيوانك"}</p><p className="mt-1 text-xs text-muted-foreground">{formatArabicDate(lastVetVisit.visit_date)}</p></> : <Link href="/veterinarians" className="mt-1 block text-sm font-semibold text-primary">لا توجد زيارة موثقة بعد — ابحث عن طبيب</Link>}
           </div>
-          <div className={`rounded-2xl border p-4 text-right ${overdueReminders.length ? "border-amber-300 bg-amber-50" : "border-border bg-card"}`}>
+          <div className={`col-span-2 sm:col-span-1 rounded-2xl border p-3.5 sm:p-4 text-right ${overdueReminders.length ? "border-amber-300 bg-amber-50" : "border-border bg-card"}`}>
             <p className="text-xs text-muted-foreground">حالة المتابعة</p>
             <p className="mt-1 font-bold">{overdueReminders.length ? `${overdueReminders.length} موعد متأخر` : pets.length ? "لا توجد مواعيد متأخرة" : "أضف حيوانًا لبدء المتابعة"}</p>
             {overdueReminders.length > 0 && <Link href="/owner/reminders" className="mt-1 inline-block text-xs font-semibold text-amber-800 underline">راجع المواعيد المتأخرة</Link>}
           </div>
         </section>
 
-        {/* Support link */}
-        <div className="mt-6 text-right">
-          <Link href="/support" className="text-primary underline">دعم / تقارير الأخطاء</Link>
-        </div>
-        {/* رابط الملف الطبي لأول حيوان */}
-        {pets.length > 0 && (
-          <div className="mt-4 text-right">
+        <div className="-mt-2 flex flex-wrap items-center gap-2 text-right">
+          {pets.length > 0 && (
             <Link
               href={`/owner/pets/detail?id=${encodeURIComponent(pets[0].id)}`}
-              className="text-sm font-bold text-primary underline"
+              className="inline-flex min-h-11 items-center rounded-full bg-primary/10 px-4 text-sm font-bold text-primary"
             >
               افتح الملف الطبي لـ {pets[0].name}
             </Link>
-          </div>
-        )}
+          )}
+          <Link href="/support" className="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 text-sm font-semibold text-muted-foreground">
+            دعم / تقارير الأخطاء
+          </Link>
+        </div>
 
         {activeReminders.length > 0 && (
           <FadeIn direction="down" duration={0.4}>
@@ -435,7 +433,7 @@ export default function OwnerDashboardPage() {
                           {rem.pet_name ? (
                             <span className="text-xs text-primary font-semibold truncate">{rem.pet_name}</span>
                           ) : <span />}
-                          <span className="text-[11px] text-muted-foreground font-mono shrink-0 whitespace-nowrap rounded-full bg-muted px-2.5 py-0.5">{rem.due_date}</span>
+                          <span className={`text-[11px] shrink-0 whitespace-nowrap rounded-full px-2.5 py-0.5 font-semibold ${!rem.is_completed && rem.due_date < today ? "bg-rose-100 text-rose-700" : "bg-muted text-muted-foreground"}`}>{!rem.is_completed && rem.due_date < today ? "متأخر • " : ""}{formatArabicDate(rem.due_date)}</span>
                         </div>
                       </div>
                     </div>
