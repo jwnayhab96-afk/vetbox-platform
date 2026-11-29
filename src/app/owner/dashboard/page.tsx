@@ -133,38 +133,40 @@ export default function OwnerDashboardPage() {
         ]} />
 
         {/* كارت "النهارده": أهم حاجة في مكان واحد بدل تكرار الملخص والتنبيه */}
-        <section aria-label="النهارده" className="relative overflow-hidden rounded-[1.75rem] border border-border bg-card p-5 text-right shadow-sm">
-          <div aria-hidden className={`pointer-events-none absolute -start-12 -top-12 h-40 w-40 rounded-full blur-2xl ${overdueReminders.length ? "bg-rose-500/20" : "bg-primary/20"}`} />
+        <section aria-label="النهارده" className={`relative overflow-hidden rounded-[2rem] p-6 text-right text-white shadow-2xl ${overdueReminders.length ? "bg-gradient-to-br from-rose-500 via-rose-700 to-rose-950 shadow-rose-900/30" : "bg-gradient-to-br from-emerald-500 via-emerald-700 to-emerald-950 shadow-emerald-900/30"}`}>
+          <div aria-hidden className="pointer-events-none absolute inset-0 opacity-25 [background-image:radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.4)_1px,transparent_0)] [background-size:16px_16px]" />
+          <PawPrint aria-hidden className="pointer-events-none absolute -bottom-10 -start-8 h-52 w-52 -rotate-12 text-white/10" />
+          <div aria-hidden className="pointer-events-none absolute -end-10 -top-16 h-48 w-48 rounded-full bg-white/20 blur-3xl" />
           <div className="relative space-y-3">
             <div className="flex items-center justify-between gap-3">
-              <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold ${overdueReminders.length ? "bg-rose-500/15 text-rose-700 dark:text-rose-300" : "bg-primary/15 text-primary"}`}>
+              <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold bg-white/20 text-white ring-1 ring-white/30`}>
                 <Clock className="h-3.5 w-3.5" />
                 {overdueReminders.length ? "محتاج انتباه النهارده" : "النهارده"}
               </span>
-              {activeReminders.length > 0 && <span className="text-xs text-muted-foreground">{activeReminders.length} تذكير مفتوح</span>}
+              {activeReminders.length > 0 && <span className="text-xs text-white/75">{activeReminders.length} تذكير مفتوح</span>}
             </div>
             {overdueReminders.length > 0 ? (
               <>
-                <h2 className="font-display text-xl font-black leading-snug">{overdueReminders[0].title}{overdueReminders[0].pet_name ? ` • ${overdueReminders[0].pet_name}` : ""}</h2>
-                <p className="text-sm text-rose-700 dark:text-rose-300">متأخر من {formatArabicDate(overdueReminders[0].due_date)}{overdueReminders.length > 1 ? ` (و${overdueReminders.length - 1} مواعيد متأخرة تانية)` : ""}</p>
+                <h2 className="font-display text-3xl font-black leading-tight text-white">{overdueReminders[0].title}{overdueReminders[0].pet_name ? ` • ${overdueReminders[0].pet_name}` : ""}</h2>
+                <p className="text-sm text-white/85">متأخر من {formatArabicDate(overdueReminders[0].due_date)}{overdueReminders.length > 1 ? ` (و${overdueReminders.length - 1} مواعيد متأخرة تانية)` : ""}</p>
               </>
             ) : nextReminder ? (
               <>
-                <h2 className="font-display text-xl font-black leading-snug">{nextReminder.title}{nextReminder.pet_name ? ` • ${nextReminder.pet_name}` : ""}</h2>
-                <p className="text-sm text-primary">أقرب موعد: {formatArabicDate(nextReminder.due_date)}</p>
+                <h2 className="font-display text-3xl font-black leading-tight text-white">{nextReminder.title}{nextReminder.pet_name ? ` • ${nextReminder.pet_name}` : ""}</h2>
+                <p className="text-sm text-white/85">أقرب موعد: {formatArabicDate(nextReminder.due_date)}</p>
               </>
             ) : (
               <>
-                <h2 className="font-display text-xl font-black leading-snug">{pets.length ? "مفيش مواعيد قدامك" : "ابدأ بإضافة أول حيوان"}</h2>
-                <p className="text-sm text-muted-foreground">{pets.length ? "ضيف تذكير بالتطعيم أو الجرعة الجاية عشان متفوتش حاجة." : "ملف طبي رقمي وQR يتشارك مع الدكتور في دقيقتين."}</p>
+                <h2 className="font-display text-3xl font-black leading-tight text-white">{pets.length ? "مفيش مواعيد قدامك" : "ابدأ بإضافة أول حيوان"}</h2>
+                <p className="text-sm text-white/80">{pets.length ? "ضيف تذكير بالتطعيم أو الجرعة الجاية عشان متفوتش حاجة." : "ملف طبي رقمي وQR يتشارك مع الدكتور في دقيقتين."}</p>
               </>
             )}
             <div className="flex flex-wrap items-center gap-2 pt-1">
-              <Link href={pets.length ? "/owner/reminders" : "/owner/pets/new"} className="inline-flex min-h-11 flex-1 items-center justify-center rounded-2xl bg-primary px-5 text-sm font-bold text-primary-foreground shadow-md transition-transform active:scale-95 sm:flex-none">
+              <Link href={pets.length ? "/owner/reminders" : "/owner/pets/new"} className="inline-flex min-h-11 flex-1 items-center justify-center rounded-2xl bg-white px-5 text-sm font-extrabold text-emerald-900 shadow-lg transition-transform active:scale-95 sm:flex-none">
                 {pets.length ? (overdueReminders.length ? "راجع المواعيد" : "كل المواعيد") : "إضافة حيوان"}
               </Link>
               {lastVetVisit && (
-                <span className="text-xs text-muted-foreground">آخر زيارة: {pets.find((pet) => pet.id === lastVetVisit.pet_id)?.name || "حيوانك"} • {formatArabicDate(lastVetVisit.visit_date)}</span>
+                <span className="text-xs text-white/75">آخر زيارة: {pets.find((pet) => pet.id === lastVetVisit.pet_id)?.name || "حيوانك"} • {formatArabicDate(lastVetVisit.visit_date)}</span>
               )}
             </div>
           </div>
@@ -344,6 +346,7 @@ export default function OwnerDashboardPage() {
 
           {pets.length === 0 ? (
             <div className="rounded-3xl border-2 border-dashed border-primary/25 bg-card p-2">
+              <div className="flex justify-center pt-4"><EmptyIllustration kind="pets" /></div>
               <EmptyState
                 icon={PawPrint}
                 title="لسه مفيش حيوانات مضافة"

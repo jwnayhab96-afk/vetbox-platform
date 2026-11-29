@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { PetIdCard } from "@/components/shared/pet-id-card";
 import { useRouter } from "next/navigation";
 import { Navbar } from "@/components/shared/navbar";
 import { Button } from "@/components/ui/button";
@@ -134,9 +135,9 @@ export default function HomePage() {
                   {/* Text column */}
                   <StaggerContainer className="lg:col-span-7 space-y-4 sm:space-y-7 text-center lg:text-right" staggerChildren={0.1}>
                     <StaggerItem>
-                      <h1 className="text-[1.75rem] sm:text-6xl lg:text-7xl font-black tracking-tight text-white font-display leading-[1.18]">
+                      <h1 className="text-[2.6rem] sm:text-6xl lg:text-8xl font-black tracking-tight text-white font-display leading-[1.08]">
                         كل رعاية حيوانك
-                        <span className="block mt-1 sm:mt-2 text-transparent bg-clip-text bg-gradient-to-l from-white via-white to-white/60">
+                        <span className="block mt-1 sm:mt-2 text-transparent bg-clip-text bg-gradient-to-l from-lime-200 via-emerald-100 to-white">
                           في مكان واحد وبأمان تام
                         </span>
                       </h1>
@@ -250,94 +251,17 @@ export default function HomePage() {
                           <span>تحديث فوري للسجلات</span>
                         </div>
 
-                        <HolographicCard className="rounded-[1.75rem] border border-white/60 bg-card/95 backdrop-blur-md p-5 sm:p-6 shadow-2xl shadow-black/30 space-y-5 text-right">
-                          {/* Header */}
-                          <div className="flex items-center justify-between gap-2 pb-4 border-b border-border/70">
-                            <div className="flex items-center gap-3 min-w-0">
-                              <div className="h-11 w-10 relative shrink-0 rounded-xl bg-primary/10 p-1.5">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img src="/images/vetbox-logo.png" alt="" className="h-full w-auto object-contain" />
-                              </div>
-                              <div className="min-w-0">
-                                <div className="flex flex-wrap items-center gap-1.5">
-                                  <span className="font-extrabold text-sm text-foreground">بطاقة الهوية الطبية</span>
-                                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-primary/10 text-primary uppercase font-mono">
-                                    PASS-9904
-                                  </span>
-                                </div>
-                                <span className="text-[11px] text-muted-foreground">فيت بوكس للرعاية البيطرية</span>
-                              </div>
-                            </div>
-
-                            <Badge variant="success" className="text-[10px] gap-1 shadow-xs shrink-0">
-                              <ShieldCheck className="h-3 w-3" />
-                              داخل المنصة
-                            </Badge>
-                          </div>
-
-                          {/* Pet snapshot */}
-                          <div className="flex items-center gap-4 p-3.5 rounded-2xl bg-gradient-to-l from-primary/10 to-muted/40 border border-primary/15">
-                            <div className="h-16 w-16 rounded-2xl bg-primary/10 overflow-hidden shrink-0 ring-2 ring-white shadow-md">
-                              {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img
-                                src="https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?auto=format&fit=crop&w=300&q=80"
-                                alt="Rocky"
-                                className="h-full w-full object-cover"
-                              />
-                            </div>
-                            <div className="min-w-0 flex-1">
-                              <h3 className="font-extrabold text-base text-foreground">روكي (Rocky)</h3>
-                              <p className="text-xs text-muted-foreground">جيرمن شيبرد • 32.5 كجم • ذكر معقم</p>
-                              <p className="text-[11px] text-primary font-mono mt-0.5 flex items-center gap-1 break-all">
-                                <QrCode className="h-3.5 w-3.5 shrink-0" />
-                                شريحة: 900182001928374
-                              </p>
-                            </div>
-                          </div>
-
-                          {/* Vitals */}
-                          <div className="hidden sm:grid grid-cols-3 gap-2 text-center text-xs">
-                            <div className="p-2.5 rounded-xl bg-card border border-border/80 shadow-xs">
-                              <span className="text-muted-foreground text-[10px] block">الحرارة الطبيعية</span>
-                              <strong className="text-foreground text-[12px] leading-tight font-bold block mt-0.5">يُسجل بعد الكشف</strong>
-                            </div>
-                            <div className="p-2.5 rounded-xl bg-card border border-border/80 shadow-xs">
-                              <span className="text-muted-foreground text-[10px] block">نبض القلب</span>
-                              <strong className="text-foreground text-[12px] leading-tight font-bold block mt-0.5">يُسجل بعد الكشف</strong>
-                            </div>
-                            <div className="p-2.5 rounded-xl bg-card border border-border/80 shadow-xs">
-                              <span className="text-muted-foreground text-[10px] block">تغطية التطعيم</span>
-                              <strong className="text-emerald-600 text-[12px] leading-tight font-bold block mt-0.5">تظهر بعد تسجيل التطعيمات</strong>
-                            </div>
-                          </div>
-
-                          {/* Timeline preview */}
-                          <div className="hidden sm:block space-y-2 pt-1 text-xs">
-                            <div className="flex items-start gap-2.5 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950">
-                              <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                              <div>
-                                <span className="font-bold block">سجل التطعيمات</span>
-                                <span className="text-[11px] text-emerald-800">تظهر هنا بيانات التطعيمات التي يسجلها طبيبك</span>
-                              </div>
-                            </div>
-
-                            <div className="flex items-start gap-2.5 p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-950">
-                              <Clock className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
-                              <div>
-                                <span className="font-bold block">مواعيد الرعاية والتذكيرات</span>
-                                <span className="text-[11px] text-amber-800">سجّل تذكيراتك لمتابعة الرعاية الوقائية</span>
-                              </div>
-                            </div>
-                          </div>
-
-                          {/* CTA */}
-                          <Link href="/owner/dashboard" className="block pt-1">
-                            <Button variant="outline" className="w-full text-xs font-bold justify-between border-primary/30 hover:bg-primary hover:text-white transition-all shadow-xs">
-                              <span>فتح لوحة تحكم المربي واستعراض السجلات</span>
-                              <ArrowLeft className="h-4 w-4" />
-                            </Button>
-                          </Link>
-                        </HolographicCard>
+                        <PetIdCard
+                          sample
+                          name="روكي"
+                          subtitle="جيرمن شيبرد • ذكر"
+                          idLabel="VB-SAMPLE-0001"
+                          qrValue="https://vetbox.pages.dev"
+                        />
+                        <Link href="/owner/pets/new" className="mt-3 flex min-h-12 items-center justify-between rounded-2xl bg-white px-5 text-sm font-extrabold text-emerald-900 shadow-xl transition-transform active:scale-95">
+                          <span>اعمل بطاقة حيوانك دلوقتي</span>
+                          <ArrowLeft className="h-4 w-4" />
+                        </Link>
                       </div>
                     </FloatingElement>
                   </div>
@@ -387,14 +311,29 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* ───────────── شريط متحرك ───────────── */}
+        <div aria-hidden className="relative overflow-hidden bg-emerald-950 py-4 text-white">
+          <div className="vb-marquee flex w-max gap-10 whitespace-nowrap font-display text-xl font-black sm:text-3xl">
+            {Array.from({ length: 2 }).map((_, k) => (
+              <div key={k} className="flex gap-10">
+                {["ملف طبي واحد", "تطعيمات مش بتتنسي", "QR في ثانية", "طبيبك على اتصال", "ذاكرة صحية لحيوانك"].map((t) => (
+                  <span key={t} className="flex items-center gap-10">{t}<PawPrint className="h-6 w-6 text-primary" /></span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* ───────────── TRUST PILLARS: bento grid ───────────── */}
-        <section className="py-16 md:py-24 bg-muted/40 border-y border-border/60">
+        <section className="relative overflow-hidden py-20 md:py-32 bg-muted/40 border-y border-border/60">
+          <div aria-hidden className="pointer-events-none absolute -end-24 top-10 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
+          <div aria-hidden className="pointer-events-none absolute -start-20 bottom-0 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl" />
           <div className="container">
             <FadeIn className="text-center max-w-2xl mx-auto space-y-4 mb-12 md:mb-16">
               <Badge variant="outline" className="text-xs font-bold px-4 py-1.5 text-primary border-primary/30 bg-primary/5 rounded-full">
                 معايير طبية لا تهاون فيها
               </Badge>
-              <h2 className="text-3xl md:text-5xl font-black tracking-tight text-foreground font-display leading-tight">
+              <h2 className="text-4xl md:text-6xl font-black tracking-tight text-foreground font-display leading-[1.1]">
                 لماذا يثق المربون والأطباء في فيت بوكس؟
               </h2>
               <p className="text-muted-foreground text-sm md:text-base leading-relaxed">
@@ -479,13 +418,15 @@ export default function HomePage() {
         </section>
 
         {/* ───────────── HOW IT WORKS ───────────── */}
-        <section className="py-16 md:py-24 bg-background border-b border-border/60">
+        <section className="relative overflow-hidden py-20 md:py-32 bg-background border-b border-border/60">
+          <div aria-hidden className="pointer-events-none absolute -end-24 top-10 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
+          <div aria-hidden className="pointer-events-none absolute -start-20 bottom-0 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl" />
           <div className="container">
             <FadeIn className="text-center max-w-2xl mx-auto space-y-4 mb-14 md:mb-20">
               <Badge variant="outline" className="text-xs px-4 py-1.5 font-bold rounded-full border-primary/30 bg-primary/5 text-primary">
                 بساطة وفاعلية في 3 خطوات
               </Badge>
-              <h2 className="text-3xl md:text-5xl font-black tracking-tight text-foreground font-display leading-tight">
+              <h2 className="text-4xl md:text-6xl font-black tracking-tight text-foreground font-display leading-[1.1]">
                 كيف تبدأ رحلة الرعاية مع فيت بوكس؟
               </h2>
             </FadeIn>
@@ -542,12 +483,14 @@ export default function HomePage() {
         </section>
 
         {/* ───────────── CLINIC & VET PREVIEW ───────────── */}
-        <section className="py-16 md:py-24 bg-card border-b border-border/60">
+        <section className="relative overflow-hidden py-20 md:py-32 bg-card border-b border-border/60">
+          <div aria-hidden className="pointer-events-none absolute -end-24 top-10 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
+          <div aria-hidden className="pointer-events-none absolute -start-20 bottom-0 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl" />
           <div className="container">
             <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-5 mb-10 md:mb-12">
               <div className="space-y-3 text-right">
                 <span className="block h-1.5 w-14 rounded-full bg-primary" />
-                <h2 className="text-3xl md:text-5xl font-black tracking-tight text-foreground font-display leading-tight">
+                <h2 className="text-4xl md:text-6xl font-black tracking-tight text-foreground font-display leading-[1.1]">
                   عيادات ومستشفيات بيطرية
                 </h2>
                 <p className="text-muted-foreground text-sm md:text-base">
@@ -641,12 +584,14 @@ export default function HomePage() {
         </section>
 
         {/* ───────────── KNOWLEDGE PREVIEW ───────────── */}
-        <section className="py-16 md:py-24 bg-muted/40">
+        <section className="relative overflow-hidden py-20 md:py-32 bg-muted/40">
+          <div aria-hidden className="pointer-events-none absolute -end-24 top-10 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
+          <div aria-hidden className="pointer-events-none absolute -start-20 bottom-0 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl" />
           <div className="container">
             <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-5 mb-10 md:mb-12">
               <div className="space-y-3 text-right">
                 <span className="block h-1.5 w-14 rounded-full bg-secondary" />
-                <h2 className="text-3xl md:text-5xl font-black tracking-tight text-foreground font-display leading-tight">
+                <h2 className="text-4xl md:text-6xl font-black tracking-tight text-foreground font-display leading-[1.1]">
                   موسوعة الرعاية والمعرفة البيطرية
                 </h2>
                 <p className="text-muted-foreground text-sm md:text-base">

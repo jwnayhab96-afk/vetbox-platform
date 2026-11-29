@@ -26,11 +26,16 @@ export function EmptyIllustration({ kind, className = "" }: { kind: Kind; classN
       )}
       {kind === "pets" && (
         <>
-          <ellipse cx="80" cy="74" rx="20" ry="17" className="fill-primary" />
-          <ellipse cx="52" cy="54" rx="8" ry="11" className="fill-primary" />
-          <ellipse cx="68" cy="40" rx="8" ry="11" className="fill-primary" />
-          <ellipse cx="92" cy="40" rx="8" ry="11" className="fill-primary" />
-          <ellipse cx="108" cy="54" rx="8" ry="11" className="fill-primary" />
+          <path d="M44 52c-8-2-16 6-14 20 8 2 16-4 18-14z" className="fill-primary/70" />
+          <path d="M116 52c8-2 16 6 14 20-8 2-16-4-18-14z" className="fill-primary/70" />
+          <circle cx="80" cy="66" r="34" className="fill-primary" />
+          <ellipse cx="80" cy="78" rx="16" ry="12" className="fill-white/90" />
+          <circle cx="67" cy="60" r="4.5" className="fill-white" />
+          <circle cx="93" cy="60" r="4.5" className="fill-white" />
+          <circle cx="68" cy="60.5" r="2.2" className="fill-emerald-950" />
+          <circle cx="94" cy="60.5" r="2.2" className="fill-emerald-950" />
+          <ellipse cx="80" cy="73" rx="5" ry="3.6" className="fill-emerald-950" />
+          <path d="M73 82c3 4 11 4 14 0" className="stroke-emerald-950" strokeWidth="2.5" strokeLinecap="round" />
         </>
       )}
     </svg>
