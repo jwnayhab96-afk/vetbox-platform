@@ -88,7 +88,8 @@ export default function PetPassportVerificationClient({ petId }: { petId: string
     <main className="min-h-screen grid place-items-center bg-muted/40 p-4">
       <Card className="max-w-md p-8 text-center space-y-3">
         <AlertCircle className="mx-auto h-10 w-10 text-destructive" />
-        <h1 className="text-xl font-bold">تعذر التحقق من جواز الحيوان</h1>
+        <h1 className="text-xl font-bold">جواز الحيوان ده مش متاح للعرض العام</h1>
+        <p className="text-sm text-muted-foreground">يمكن المالك موقف المشاركة العامة، أو الرابط غير صحيح.</p>
         <Link href="/" className="text-primary underline">العودة للرئيسية</Link>
       </Card>
     </main>
